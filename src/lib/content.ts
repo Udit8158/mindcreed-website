@@ -53,6 +53,12 @@ export const SERVICES: Service[] = load("services").map(({ slug, data, body }) =
 })).sort((a, b) => a.order - b.order);
 
 export const VIDEOS = videoList as Video[];
+/**
+ * Conversations with a student, or someone just out of the college, about where they studied.
+ * These are the only videos that may appear under a heading that says you're hearing from students. Comparisons,
+ * cutoff explainers and management quota videos are MindCreed talking, not a student.
+ */
+export const PODCASTS = VIDEOS.filter((v) => v.format === "podcast");
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const getVideo = (id: string) => VIDEOS.find((v) => v.id === id);
@@ -60,7 +66,14 @@ export const getTopic = (slug: string) => TOPICS.find((t) => t.slug === slug);
 /** A topic gets its own page once it has two posts to list. */
 export const TOPIC_PAGES = TOPICS.filter((t) => POSTS.filter((p) => p.topic === t.slug).length >= 2);
 export const postsForCollege = (code: string) => POSTS.filter((p) => p.colleges.includes(code));
-export const videosForCollege = (code: string) => VIDEOS.filter((v) => v.colleges.includes(code));
+/** Student interviews about a college, newest first, and our other videos on it, those about the fewest colleges first. */
+export function videosForCollege(code: string) {
+  const all = VIDEOS.filter((v) => v.colleges.includes(code));
+  return {
+    podcasts: all.filter((v) => PODCASTS.includes(v)),
+    others: all.filter((v) => !PODCASTS.includes(v)).sort((a, b) => a.colleges.length - b.colleges.length),
+  };
+}
 export function relatedPosts(post: Post, limit = 3): Post[] {
   const score = (p: Post) => (p.topic === post.topic ? 2 : 0) + p.colleges.filter((c) => post.colleges.includes(c)).length * 3;
   return POSTS.filter((p) => p.slug !== post.slug).map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.p);

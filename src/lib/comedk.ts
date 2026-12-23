@@ -20,6 +20,8 @@ export type Seat = {
   college: College; branch: Branch; closings: Record<string, number>;
   /** Closing rank in the reference round, or the nearest round that has one. */
   base: number;
+  /** The round `base` came from. Not always the reference round, so say so wherever `base` is printed alone. */
+  baseRound: number;
   /** Highest closing rank in any round of the reference year. */
   loosest: number;
   vacant: number | null;
@@ -28,7 +30,7 @@ export type Seat = {
 const data = raw as unknown as {
   settings: { referenceYear: number; baseRound: number; targetYear: number };
   rounds: Round[]; colleges: College[]; branches: Branch[]; seats: RawSeat[];
-  vacant: Record<string, { seats: number; colleges: number }>;
+  vacant: Record<string, { seats: number; colleges: number; source: string }>;
 };
 
 export const { referenceYear: YEAR, baseRound: BASE_ROUND, targetYear: TARGET_YEAR } = data.settings;
@@ -73,7 +75,7 @@ function toSeat(s: RawSeat): Seat | null {
     inYear[inYear.length - 1];
   return {
     college, branch, closings: s.closings,
-    base: s.closings[pick.key],
+    base: s.closings[pick.key], baseRound: pick.round,
     loosest: Math.max(...inYear.map((r) => s.closings[r.key])),
     vacant: s.vacant ?? null,
   };
@@ -90,6 +92,11 @@ for (const s of SEATS) {
 }
 export const collegeSeats = (code: string) => seatsByCollege.get(code) ?? [];
 export const branchSeats = (code: string) => seatsByBranch.get(code) ?? [];
+/** Seats that closed in the reference round. Only these can be called the hardest or easiest to get: many
+ *  others had one student take them in Round 1 and nobody after, which says little about demand. */
+export const inBaseRound = (seats: Seat[]) => seats.filter((s) => s.baseRound === BASE_ROUND);
+/** A closing rank on its own, naming the round when it isn't the reference round. */
+export const closedAt = (s: Seat) => `${s.base.toLocaleString("en-IN")}${s.baseRound === BASE_ROUND ? "" : ` in Round ${s.baseRound}`}`;
 export const findSeat = (college: string, branch: string) => collegeSeats(college).find((s) => s.branch.code === branch);
 
 /** Colleges whose NIRF sheet we have read, best median first. */
@@ -107,12 +114,24 @@ export function placeOf(c: College) {
 }
 
 /**
+ * One closing rank to order and compare whole colleges by: CSE in the reference round, or the
+ * hardest branch in that round where CSE has none. Colleges with nothing in that round go after
+ * all the others. Using any branch in any round would let one student with a good rank, taking a
+ * quiet branch in Round 1, put a college far above its real neighbours.
+ */
+export function collegeCutoff(c: College): number {
+  const seats = inBaseRound(collegeSeats(c.code));
+  const seat = seats.find((s) => s.branch.code === "CS") ?? seats[0];
+  return seat ? seat.base : 1_000_000 + (findSeat(c.code, "CS") ?? collegeSeats(c.code)[0]).base;
+}
+
+/**
  * Pages are only made where there is enough to say. A college needs three
  * branches with a closing rank, a branch needs eight colleges. Everything else
  * still appears in the tool and in tables, just without a page of its own.
  */
 export const COLLEGE_PAGES = COLLEGES.filter((c) => collegeSeats(c.code).length >= 3)
-  .sort((a, b) => collegeSeats(a.code)[0].base - collegeSeats(b.code)[0].base);
+  .sort((a, b) => collegeCutoff(a) - collegeCutoff(b));
 const pageCodes = new Set(COLLEGE_PAGES.map((c) => c.code));
 export const collegeHref = (c: College) => (pageCodes.has(c.code) ? `/colleges/${c.slug}` : null);
 
@@ -130,10 +149,8 @@ export function matchesFor(rank: number): Match[] {
   }
   return out;
 }
-/** Seats that closed before this rank in every round, nearest first. */
-export function justMissed(rank: number, limit = 6): Seat[] {
-  return SEATS.filter((s) => chanceFor(rank, s.base, s.loosest) === null).slice(-limit).reverse();
-}
+/** Seats whose closing rank came before this rank, nearest first. */
+export const justMissed = (rank: number): Seat[] => SEATS.filter((s) => s.base < rank).reverse();
 
 /** Compact form of the seat list, sent to the browser once for the tool. */
 export type ToolData = {
@@ -152,7 +169,7 @@ export function toolData(): ToolData {
   return {
     year: YEAR, baseRound: BASE_ROUND,
     columns: TABLE_ROUNDS.map((r) => ({ key: r.key, label: roundLabel(r) })),
-    colleges: cs.map((c) => ({ name: c.name, short: c.short, place: placeOf(c), href: collegeHref(c), area: isBangalore(c) ? (c.area ?? "bangalore") : "other" })),
+    colleges: cs.map((c) => ({ name: c.name, short: c.short, place: placeOf(c), href: collegeHref(c), area: isBangalore(c) ? (c.area ?? "outskirts") : "other" })),
     branches: bs.map((b) => ({ short: b.short, family: b.family })),
     seats: SEATS.map((s) => [ci.get(s.college.code)!, bi.get(s.branch.code)!, s.base, s.loosest, ...TABLE_ROUNDS.map((r) => s.closings[r.key] ?? 0)]),
   };

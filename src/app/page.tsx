@@ -7,7 +7,7 @@ import { SeatTable, FaqList } from "@/components/ui";
 import { VideoGrid } from "@/components/VideoGrid";
 import { SITE } from "@/config/site";
 import { BANDS, COLLEGE_PAGES, SEATS, YEAR, branchSeats, isBangalore } from "@/lib/comedk";
-import { POSTS, VIDEOS } from "@/lib/content";
+import { PODCASTS, POSTS } from "@/lib/content";
 import { fmt } from "@/lib/match";
 import { pageMeta } from "@/lib/seo";
 
@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 });
 
 const faq = [
-  { q: "What does MindCreed do?", a: "We help students and parents with engineering admission in Bangalore: reading your rank, choosing colleges and branches, filling options for COMEDK or KCET, and applying directly to private colleges through management quota." },
+  { q: "What does MindCreed do?", a: "We help students and parents with engineering admission in Bangalore: reading your rank, choosing colleges and branches, planning your options for COMEDK or KCET, and applying directly to private colleges through management quota." },
   { q: "Can you guarantee me a seat?", a: "No, and be careful with anyone who says they can. COMEDK and KEA allot counselling seats by rank, and the college decides on its own management seats. Some colleges, including RVCE and BMSCE, say they don't deal with consultants at all, so you apply to them yourself and we help you prepare." },
   { q: "I have a low COMEDK rank. Is it worth calling?", a: "Yes. Check the rank tool first, because more colleges are open at higher ranks than most people expect. If nothing there suits you, we can talk about KCET, later rounds and direct admission." },
   { q: "Do you only work with Bangalore colleges?", a: "Private engineering colleges in and around Bangalore are what we know best. The rank tool and cutoff tables cover COMEDK colleges across Karnataka." },
@@ -48,17 +48,17 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2>Hear it from students who study there</h2>
-            <p>{VIDEOS.filter((v) => v.format === "podcast").length} of our videos are long conversations with people who study at the college: what the placements were like in their branch, how strict attendance is, whether the hostel is worth it. Watch a few before you talk to us.</p>
+            <p>{PODCASTS.length} of the videos here are long conversations with people who study at the college or have just finished there: what the placements were like in their branch, how strict attendance is, whether the hostel is worth it. Watch a few before you talk to us.</p>
           </div>
-          <VideoGrid videos={VIDEOS.filter((v) => v.featured)} />
-          <div className="actions"><Link href="/videos" className="btn plain">All videos</Link><a className="btn plain" href={SITE.youtube} target="_blank" rel="noopener">MindCreed on YouTube</a></div>
+          <VideoGrid videos={PODCASTS.filter((v) => v.featured)} />
+          <div className="actions"><Link href="/videos#students" className="btn plain">All student interviews</Link><a className="btn plain" href={SITE.youtube} target="_blank" rel="noopener">MindCreed on YouTube</a></div>
         </div>
       </section>
 
       <section className="wrap section stack">
         <div className="section-head">
-          <h2>Where CSE closed in Bangalore this year</h2>
-          <p>The eight hardest computer science seats to get through COMEDK in {YEAR}. We have the same table for {blr.length} colleges in and around the city.</p>
+          <h2>Where CSE closed in Bangalore in {YEAR}</h2>
+          <p>The eight hardest computer science seats to get through COMEDK. We have the same table for {blr.length} colleges in and around the city.</p>
         </div>
         <SeatTable seats={cse} lead="college" caption="COMEDK General Merit closing ranks for Computer Science and Engineering" />
         <p><Link href="/colleges">Engineering colleges in Bangalore, by area</Link></p>

@@ -3,7 +3,7 @@ import { AskForm } from "@/components/AskForm";
 import { RankTool } from "@/components/RankTool";
 import { ChanceKey, Crumbs, FaqList, JsonLd } from "@/components/ui";
 import { TOOLS } from "@/config/tools";
-import { BANDS, BASE_ROUND, BRANCH_PAGES, COLLEGE_PAGES, FAMILIES, FIRST_YEAR, SEATS, TARGET_YEAR, TOTAL_CLOSING_RANKS, YEAR, isBangalore, matchesFor, toolData } from "@/lib/comedk";
+import { BANDS, BASE_ROUND, BRANCH_PAGES, COLLEGE_PAGES, FAMILIES, FIRST_YEAR, SEATS, TARGET_YEAR, TOTAL_CLOSING_RANKS, YEAR, closedAt, isBangalore, matchesFor, toolData } from "@/lib/comedk";
 import { fmt } from "@/lib/match";
 import { pageMeta, toolLd } from "@/lib/seo";
 
@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 });
 
 const faq = [
-  { q: "How do I read the result?", a: `Each row is one branch at one college. We compare your rank with where that seat closed in Round ${BASE_ROUND} of ${YEAR}. Likely means your rank was at least 10% better than the closing rank, borderline means it was better by less than that, and stretch means it closed before your rank or only reached it in a later round.` },
+  { q: "How do I read the result?", a: `Each row is one branch at one college. We compare your rank with where that seat closed in Round ${BASE_ROUND} of ${YEAR}. Likely means your rank was at least 10% better than the closing rank, borderline means it was better by less than that, and stretch means it closed up to 10% before your rank, or only reached your rank in another round. Seats that closed earlier than that are left out.` },
   { q: `Will the ${TARGET_YEAR} cutoffs be the same?`, a: "No. They usually land in the same region, but a branch can move by thousands of ranks from one year to the next. Use the list to plan your options, and keep some that closed well after your rank." },
   { q: "Which category are these ranks for?", a: "General Merit. COMEDK also publishes separate closing ranks for Kalyana Karnataka (KKR) candidates, which are much higher for the same seat. If you see a surprisingly generous cutoff on another site, check whether it is a KKR rank." },
   { q: "Why is there a dash in some columns?", a: `COMEDK made no allotment to that seat in that round. It may have been full, or nobody who qualified asked for it. If the dash is under Round ${BASE_ROUND}, we compare your rank with Round 4 instead, or with Round 1 if Round 4 is empty too.` },
@@ -37,7 +37,7 @@ export default function Page() {
       <ChanceKey />
       <section className="stack" style={{ paddingTop: 36 }}>
         <h2>What each COMEDK rank could get in {YEAR}</h2>
-        <p className="read">A quick look across the range. Open a rank for the full list and what to think about at that point.</p>
+        <p className="read">A quick look across the range, not counting stretches. Open a rank for the full list and what to think about at that point.</p>
         <div className="table-wrap">
           <table>
             <thead><tr><th scope="col">COMEDK rank</th><th scope="col" className="n">Colleges in reach</th><th scope="col" className="n hide-s">In Bangalore</th><th scope="col">Nearest CSE seats in Bangalore</th></tr></thead>
@@ -50,7 +50,7 @@ export default function Page() {
                     <th scope="row"><Link href={`/comedk-rank/${b.rank}`}>{fmt(b.rank)} rank</Link></th>
                     <td className="n">{new Set(open.map((s) => s.college.code)).size}</td>
                     <td className="n hide-s">{new Set(blr.map((s) => s.college.code)).size}</td>
-                    <td>{blr.filter((s) => s.branch.code === "CS").slice(0, 3).map((s) => `${s.college.short ?? s.college.name} (${fmt(s.base)})`).join(", ")}</td>
+                    <td>{blr.filter((s) => s.branch.code === "CS").slice(0, 3).map((s) => `${s.college.short ?? s.college.name} (${closedAt(s)})`).join(", ")}</td>
                   </tr>
                 );
               })}

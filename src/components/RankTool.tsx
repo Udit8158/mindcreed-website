@@ -52,6 +52,13 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
     }
     return out;
   }, [data, rank, family, area]);
+  // Seats with no allotment in the base round are compared with another round of the same year.
+  const baseCol = data.columns.findIndex((c) => c.key === `${data.year}-${data.baseRound}`);
+  const fellBack = (s: number[]) => {
+    if (s[4 + baseCol]) return "";
+    const from = data.columns.find((c, i) => c.key.startsWith(`${data.year}-`) && s[4 + i] === s[2]);
+    return from ? ` (${from.label})` : "";
+  };
   const count = (c: Chance) => rows.filter((r) => r.chance === c).length;
   const colleges = new Set(rows.map((r) => r.s[0])).size;
   const split = ([["likely", "likely"], ["borderline", "borderline"], ["stretch", "a stretch"]] as const)
@@ -98,7 +105,7 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
                     <tr key={`${s[0]}-${s[1]}`}>
                       <th scope="row">{c.href ? <Link href={c.href} prefetch={false}>{name}</Link> : name}<span className="place">{c.place}</span></th>
                       <td>{data.branches[s[1]].short}</td>
-                      <td><span className="chance"><span className={`bub ${chance}`} aria-hidden />{CHANCE_LABEL[chance]}</span><span className="only-s place">Closed at {fmt(s[2])}</span></td>
+                      <td><span className="chance"><span className={`bub ${chance}`} aria-hidden />{CHANCE_LABEL[chance]}</span><span className="only-s place">Closed at {fmt(s[2])}{fellBack(s)}</span></td>
                       {data.columns.map((col, i) => <td key={col.key} className={`n${col.key === `${data.year}-${data.baseRound}` ? " base" : ""}`}>{s[4 + i] ? fmt(s[4 + i]) : "–"}</td>)}
                     </tr>
                   );
