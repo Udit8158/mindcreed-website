@@ -23,6 +23,8 @@ export function chanceFor(rank: number, base: number, loosest: number): Chance |
   return null;
 }
 
+/** 4.93333 -> "₹4.93 lakh" */
+export const lakh = (n: number) => `₹${Math.round(n * 100) / 100} lakh`;
 export function fmt(n: number) {
   return n.toLocaleString("en-IN");
 }

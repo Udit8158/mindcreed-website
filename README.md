@@ -28,7 +28,8 @@ Almost everything is a text file or a spreadsheet. Save it, and the site picks i
 | Write a blog post | Add `content/blog/my-post.mdx`. Copy the top block from another post. The file name is the web address. Put `draft: true` in it to keep it hidden. |
 | Edit a service page | `content/services/*.mdx` |
 | Add a YouTube video | Add a line to `content/videos.json`. List the college codes and it also shows on those college pages. |
-| Fix a college's name, area or placement figures | `data/colleges.csv` |
+| Fix a college's name or area | `data/colleges.csv` |
+| Add or update a college's placement figures | See [Placement figures](#placement-figures) |
 | Add new COMEDK cutoffs | See [New COMEDK results](#new-comedk-results) |
 | Change the advice for a rank | `content/rank-bands.json` |
 | Change the phone number, menu or tagline | `src/config/site.ts` |
@@ -87,6 +88,44 @@ Once a new year's Round 3 is in:
 3. Read through `content/rank-bands.json`, since the advice names colleges and years.
 4. Search `content/` for the old year and update the posts.
 
+Also add the PDF to `sources/manifest.csv` (see below), so the file behind the numbers is on
+record.
+
+## Placement figures
+
+They come from the engineering form each college fills in for NIRF and posts on its own
+website, usually between February and May. NIRF 2026 covers students who graduated in 2025.
+
+1. Find the college's engineering form. It says "Submitted Institute Data for NIRF'2027'" near
+   the top. **Read that line, not the link**: some colleges label an old form with a new year.
+2. Add a row to `sources/manifest.csv`: the file name, `nirf`, the year, the college code, a
+   title and the web address. Leave the last two columns empty. When a college posts a newer
+   form, change its row and don't add a second one.
+3. Run these. The first downloads the PDF, the second reads it into `data/placements.csv`.
+
+```bash
+npm run sources
+```
+
+```bash
+npm run data:nirf
+```
+
+It prints what it read and lists anything odd, such as a salary that says one thing in figures
+and another in words. If a form is a scan it can't be read, so type those rows into
+`data/placements.csv` yourself. A `note` there is shown on the college page.
+
+## The official files
+
+`sources/` holds the PDFs behind every number: COMEDK's cutoff and vacancy sheets in
+`sources/comedk/`, and the colleges' NIRF forms in `sources/nirf/`, by year.
+`sources/manifest.csv` lists each one with its web address, the day it was downloaded and a
+fingerprint, so you can tell if it ever changes.
+
+The PDFs stay on your computer and out of GitHub: they are other people's documents, and the
+NIRF forms list teachers by name. On a new computer, `npm run sources` downloads them all again.
+Keep a backup of the folder, because colleges take old files down.
+
 ## Launch checklist
 
 - [ ] Choose the domain and set `NEXT_PUBLIC_SITE_URL`. Until then every page tells search
@@ -105,8 +144,9 @@ Once a new year's Round 3 is in:
 
 ```
 content/      blog posts, service pages, videos, rank advice
-data/         colleges and COMEDK closing ranks (CSV)
-scripts/      import, build and check scripts
+data/         colleges, COMEDK closing ranks and NIRF placements (CSV)
+sources/      the official PDFs behind that data, and a list of where each came from
+scripts/      download, import, build and check scripts
 src/app/      pages
 src/components/
 src/config/   business details, menu, list of tools

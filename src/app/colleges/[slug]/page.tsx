@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { AskForm } from "@/components/AskForm";
 import { Player } from "@/components/Video";
 import { Crumbs, JsonLd } from "@/components/ui";
-import { BASE_ROUND, COLLEGE_PAGES, FAMILIES, ROUNDS, VACANT, YEAR, collegeSeats, getCollegeBySlug, isBangalore, placeOf, roundLabel } from "@/lib/comedk";
+import { BASE_ROUND, COLLEGE_PAGES, FAMILIES, NIRF_YEAR, ROUNDS, VACANT, YEAR, collegeSeats, getCollegeBySlug, isBangalore, placeOf, roundLabel } from "@/lib/comedk";
 import { postsForCollege, videosForCollege } from "@/lib/content";
-import { fmt } from "@/lib/match";
+import { fmt, lakh } from "@/lib/match";
 import { abs, fit, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -79,13 +79,20 @@ export default async function Page({ params }: Props) {
             {c.type && <tr><th scope="row">Type</th><td>{TYPE[c.type] ?? c.type}</td></tr>}
             {c.established && <tr><th scope="row">Founded</th><td>{c.established}</td></tr>}
             <tr><th scope="row">COMEDK code</th><td>{c.code}</td></tr>
-            {c.placement && <tr><th scope="row">Median salary</th><td>₹{c.placement.median} lakh, all branches</td></tr>}
-            {c.placement && <tr><th scope="row">Placed</th><td>{fmt(c.placement.placed)} of {fmt(c.placement.graduated)} graduates</td></tr>}
             {c.website && <tr><th scope="row">Website</th><td><a href={c.website} rel="noopener nofollow" target="_blank">{new URL(c.website).hostname.replace("www.", "")}</a></td></tr>}
           </tbody></table></div>
-          {c.placement
-            ? <p className="small">Placement figures are for the {c.placement.batch} graduating batch, as the college reported them in its {c.placement.source}. Ask the placement office for the median in your own branch.</p>
-            : <p className="small">We haven&apos;t found placement figures for this college that we can trace to an official source, so we don&apos;t show any. Ask the placement office for the median in your branch and how many students it covers.</p>}
+          <h2>Placements</h2>
+          {c.placement ? (<>
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Placements by graduating batch"><table>
+              <caption>Four-year graduates who finished on time, all branches together.</caption>
+              <thead><tr><th scope="col">Batch</th><th scope="col" className="n">Median salary</th><th scope="col" className="n">Placed</th><th scope="col" className="n" style={{ whiteSpace: "normal" }}>Further study</th></tr></thead>
+              <tbody>{c.placement.batches.map((b) => (
+                <tr key={b.batch}><th scope="row" style={{ whiteSpace: "nowrap" }}>{b.batch}</th><td className="n">{lakh(b.median)}</td><td className="n">{fmt(b.placed)} of {fmt(b.graduated)}</td><td className="n">{b.higher === null ? "–" : fmt(b.higher)}</td></tr>
+              ))}</tbody>
+            </table></div>
+            {c.placement.note && <p>{c.placement.note}</p>}
+            <p className="small">The college reported these figures itself, in <a href={c.placement.source} target="_blank" rel="noopener nofollow">the data it sent to NIRF {c.placement.year}</a>.{c.placement.year < NIRF_YEAR && ` It's the newest engineering sheet we could find on its website.`} Ask the placement office for the median in your own branch.</p>
+          </>) : <p className="small">We haven&apos;t found placement figures for this college that we can trace to an official source, so we don&apos;t show any. Ask the placement office for the median in your branch and how many students it covers.</p>}
         </section>
         <section className="stack">
           {videos.length > 0 ? (<><h2>Hear it from students</h2><Player id={videos[0].id} title={videos[0].title} caption={videos[0].title} />

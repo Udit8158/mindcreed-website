@@ -10,7 +10,12 @@ don't assume a change in one should be copied to the other.
 
 - **Every number needs a source.** Closing ranks come from COMEDK's PDFs through
   `data:import`. Placement figures come from a college's own NIRF submission, never from an
-  admission portal's average. Leave a cell empty if there is nothing solid.
+  admission portal's average. Leave a cell empty if there is nothing solid. They live in
+  `data/placements.csv`, written by `npm run data:nirf` from the PDFs in `sources/`.
+- **Check the year printed inside a NIRF form.** Colleges mislabel them: NIE and ATME both post
+  older forms as "NIRF 2026".
+- **Every official file is listed in `sources/manifest.csv`.** The PDFs themselves are ignored
+  by git: this repo is public and the NIRF forms name individual teachers.
 - **Posts list their sources** in frontmatter. Open the source before you cite it.
 - **Use `<Cutoffs>` and `<Rank>`** for closing ranks in posts, not typed numbers.
 - **COMEDK data is General Merit only.** Round 2 in 2026 was only for KKR seats.

@@ -4,12 +4,13 @@ import bands from "../../content/rank-bands.json";
 import { chanceFor, type Chance } from "./match";
 
 export type Family = "cse" | "cse_spec" | "electronics" | "core" | "design";
+export type Batch = { batch: string; median: number; placed: number; graduated: number; higher: number | null };
 export type College = {
   code: string; slug: string; name: string; short: string | null;
   locality: string | null; city: string | null; area: string | null;
   established: number | null; type: string | null; website: string | null; about: string | null;
-  /** What the college itself reported to NIRF, all branches together. */
-  placement: { median: number; placed: number; graduated: number; batch: string; source: string } | null;
+  /** What the college itself reported to NIRF, all branches together. Newest batch first, medians in lakh. */
+  placement: { year: number; source: string; note: string | null; batches: Batch[] } | null;
   sources: string[]; confidence: "high" | "medium" | "low";
 };
 export type Branch = { code: string; slug: string; name: string; short: string; family: Family };
@@ -90,6 +91,11 @@ for (const s of SEATS) {
 export const collegeSeats = (code: string) => seatsByCollege.get(code) ?? [];
 export const branchSeats = (code: string) => seatsByBranch.get(code) ?? [];
 export const findSeat = (college: string, branch: string) => collegeSeats(college).find((s) => s.branch.code === branch);
+
+/** Colleges whose NIRF sheet we have read, best median first. */
+export const WITH_PLACEMENTS = COLLEGES.filter((c) => c.placement !== null)
+  .sort((a, b) => b.placement!.batches[0].median - a.placement!.batches[0].median || a.name.localeCompare(b.name));
+export const NIRF_YEAR = Math.max(...WITH_PLACEMENTS.map((c) => c.placement!.year));
 
 export const isBangalore = (c: College) => c.city === "Bengaluru" || c.city === "Bengaluru Rural";
 export const AREA_LABEL: Record<string, string> = {

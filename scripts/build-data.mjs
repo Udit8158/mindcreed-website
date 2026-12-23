@@ -30,6 +30,23 @@ function unique(rows, key, file) {
 }
 const num = (v) => (v === "" ? null : Number(v));
 
+// ── placements ─────────────────────────────────────────────────────────────
+const placements = new Map();
+for (const [i, r] of readCsv(at("data/placements.csv")).entries()) {
+  const where = `placements.csv row ${i + 2} (${r.college_code})`;
+  const [graduated, placed, median, year] = [r.graduated, r.placed, r.median_salary, r.nirf_year].map(Number);
+  if (!/^\d{4}-\d\d$/.test(r.batch)) bad(`${where}: batch must look like 2024-25`);
+  if (!Number.isInteger(graduated) || !Number.isInteger(placed) || placed > graduated) bad(`${where}: ${r.placed} placed of ${r.graduated} doesn't add up`);
+  if (!Number.isInteger(median) || median < 100000 || median > 3000000) bad(`${where}: median_salary is in rupees, and "${r.median_salary}" looks wrong`);
+  if (!/^https?:\/\//.test(r.source_url)) bad(`${where}: every figure needs a source_url`);
+  if (!placements.has(r.college_code)) placements.set(r.college_code, { year, source: r.source_url, note: r.note || null, batches: [] });
+  const p = placements.get(r.college_code);
+  if (p.year !== year) bad(`${where}: mixes NIRF ${p.year} and ${year}. Use one sheet per college`);
+  if (p.batches.some((b) => b.batch === r.batch)) bad(`${where}: batch ${r.batch} appears twice`);
+  p.batches.push({ batch: r.batch, median: median / 100000, placed, graduated, higher: num(r.higher_studies) });
+}
+for (const p of placements.values()) p.batches.sort((a, b) => b.batch.localeCompare(a.batch));
+
 // ── colleges ───────────────────────────────────────────────────────────────
 const collegeRows = readCsv(at("data/colleges.csv"));
 unique(collegeRows, "code", "colleges.csv");
@@ -40,21 +57,19 @@ const colleges = collegeRows.map((r) => {
   if (!AREAS.includes(r.area)) bad(`colleges.csv ${r.code}: unknown area "${r.area}"`);
   if (!CONFIDENCE.includes(r.confidence)) bad(`colleges.csv ${r.code}: confidence must be high, medium or low`);
   if (r.website && !/^https?:\/\//.test(r.website)) bad(`colleges.csv ${r.code}: website needs http(s)://`);
-  for (const k of ["established_year", "median_salary_lpa", "students_placed", "students_graduated"])
-    if (r[k] && !Number.isFinite(Number(r[k]))) bad(`colleges.csv ${r.code}: ${k} "${r[k]}" is not a number`);
+  if (r.established_year && !Number.isFinite(Number(r.established_year))) bad(`colleges.csv ${r.code}: established_year "${r.established_year}" is not a number`);
   return {
     code: r.code, slug: r.slug, name: r.name, short: r.short_name || null,
     locality: r.locality || null, city: r.city || null, area: r.area || null,
     established: num(r.established_year), type: r.type || null, website: r.website || null,
     about: r.about || null,
-    placement: r.median_salary_lpa
-      ? { median: num(r.median_salary_lpa), placed: num(r.students_placed), graduated: num(r.students_graduated), batch: r.placement_batch, source: r.placement_source }
-      : null,
+    placement: placements.get(r.code) ?? null,
     sources: r.sources ? r.sources.split(/[;,]\s*/).filter(Boolean) : [],
     confidence: r.confidence,
   };
 });
 const collegeCodes = new Set(colleges.map((c) => c.code));
+for (const code of placements.keys()) if (!collegeCodes.has(code)) bad(`placements.csv: college "${code}" is not in colleges.csv`);
 
 // ── branches ───────────────────────────────────────────────────────────────
 const branches = readCsv(at("data/comedk/branches.csv")).map((r) => {
@@ -131,6 +146,6 @@ const out = {
 mkdirSync(at("src/generated"), { recursive: true });
 writeFileSync(at("src/generated/comedk.json"), JSON.stringify(out));
 console.log(
-  `data ok: ${colleges.length} colleges, ${branches.length} branches, ${Object.values(counts).reduce((a, b) => a + b, 0)} closing ranks across ${rounds.length} rounds` +
+  `data ok: ${colleges.length} colleges, ${branches.length} branches, ${Object.values(counts).reduce((a, b) => a + b, 0)} closing ranks across ${rounds.length} rounds, NIRF placements for ${placements.size} colleges` +
   (dropped ? ` (${dropped} older rows belong to colleges no longer listed)` : ""),
 );

@@ -5,6 +5,8 @@
   "scripts": {
     "data": "node scripts/build-data.mjs",
     "data:import": "node scripts/import-cutoffs.mjs",
+    "data:nirf": "node scripts/read-nirf.mjs",
+    "sources": "node scripts/fetch-sources.mjs",
     "predev": "npm run data",
     "dev": "next dev",
     "prebuild": "npm run data && npm run check:content",
