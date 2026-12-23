@@ -56,6 +56,7 @@ const colleges = collegeRows.map((r) => {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.slug)) bad(`colleges.csv: slug "${r.slug}" is not URL-safe`);
   if (!AREAS.includes(r.area)) bad(`colleges.csv ${r.code}: unknown area "${r.area}"`);
   if (!CONFIDENCE.includes(r.confidence)) bad(`colleges.csv ${r.code}: confidence must be high, medium or low`);
+  if (/\bE\d{3}\b|dataset/i.test(r.about)) bad(`colleges.csv ${r.code}: "about" is shown on the college page, so keep notes and college codes out of it`);
   if (r.website && !/^https?:\/\//.test(r.website)) bad(`colleges.csv ${r.code}: website needs http(s)://`);
   if (r.established_year && !Number.isFinite(Number(r.established_year))) bad(`colleges.csv ${r.code}: established_year "${r.established_year}" is not a number`);
   return {
@@ -72,13 +73,31 @@ const collegeCodes = new Set(colleges.map((c) => c.code));
 for (const code of placements.keys()) if (!collegeCodes.has(code)) bad(`placements.csv: college "${code}" is not in colleges.csv`);
 
 // ── branches ───────────────────────────────────────────────────────────────
-const branches = readCsv(at("data/comedk/branches.csv")).map((r) => {
+const allBranches = readCsv(at("data/comedk/branches.csv")).map((r) => {
   if (!FAMILIES.includes(r.family)) bad(`branches.csv ${r.code}: unknown family "${r.family}"`);
   return { code: r.code, slug: r.slug, name: r.name, short: r.short_name, family: r.family };
 });
-unique(branches, "code", "branches.csv");
-unique(branches, "slug", "branches.csv");
-const branchCodes = new Set(branches.map((b) => b.code));
+unique(allBranches, "code", "branches.csv");
+unique(allBranches, "slug", "branches.csv");
+const branchCodes = new Set(allBranches.map((b) => b.code));
+
+// COMEDK changes a branch's code now and then: "ECE (VLSI Design and Technology)" was ECV in
+// 2025 and is ED in 2026. Codes that share a name are one branch, kept under the code COMEDK
+// used last. Otherwise the older years show a dash, which the tables say means "no allotment".
+const cutoffRows = readCsv(at("data/comedk/cutoffs.csv"));
+const lastUsed = new Map();
+for (const r of cutoffRows) {
+  const n = Number(r.year) * 1e6 + Number(r.round) * 1e4;
+  const u = lastUsed.get(r.branch_code) ?? { when: 0, rows: 0 };
+  lastUsed.set(r.branch_code, n > u.when ? { when: n, rows: 1 } : n === u.when ? { when: n, rows: u.rows + 1 } : u);
+}
+const recency = (code) => { const u = lastUsed.get(code); return u ? u.when + u.rows : 0; };
+const oneCode = new Map();
+for (const b of allBranches) {
+  const same = allBranches.filter((x) => x.name.toLowerCase() === b.name.toLowerCase());
+  oneCode.set(b.code, same.reduce((a, x) => (recency(x.code) > recency(a.code) ? x : a)).code);
+}
+const branches = allBranches.filter((b) => oneCode.get(b.code) === b.code);
 
 // ── rounds ─────────────────────────────────────────────────────────────────
 const rounds = readCsv(at("data/comedk/rounds.csv")).map((r) => {
@@ -94,7 +113,7 @@ if (!roundKeys.has(baseKey)) bad(`settings.json: ${baseKey} is not in rounds.csv
 const seatMap = new Map();
 const counts = {};
 let dropped = 0;
-readCsv(at("data/comedk/cutoffs.csv")).forEach((r, i) => {
+cutoffRows.forEach((r, i) => {
   const where = `cutoffs.csv row ${i + 2}`;
   const key = `${r.year}-${r.round}`;
   const rank = Number(r.closing_rank);
@@ -108,8 +127,9 @@ readCsv(at("data/comedk/cutoffs.csv")).forEach((r, i) => {
     dropped++;
     return;
   }
-  const id = `${r.college_code}|${r.branch_code}`;
-  if (!seatMap.has(id)) seatMap.set(id, { college: r.college_code, branch: r.branch_code, closings: {} });
+  const branch = oneCode.get(r.branch_code);
+  const id = `${r.college_code}|${branch}`;
+  if (!seatMap.has(id)) seatMap.set(id, { college: r.college_code, branch, closings: {} });
   const closings = seatMap.get(id).closings;
   if (closings[key] !== undefined) return bad(`${where}: duplicate of an earlier ${id} ${key}`);
   closings[key] = rank;
@@ -118,6 +138,7 @@ for (const r of rounds) if (!counts[r.key]) bad(`rounds.csv lists ${r.key} but c
 
 // ── vacant seats ───────────────────────────────────────────────────────────
 const vacantTotals = {};
+const vacantSheets = new Map(readCsv(at("sources/manifest.csv")).filter((r) => r.kind === "comedk-vacant").map((r) => [r.year, r.url]));
 for (const [i, r] of readCsv(at("data/comedk/vacant_seats.csv")).entries()) {
   if (!branchCodes.has(r.branch_code)) { bad(`vacant_seats.csv row ${i + 2}: branch "${r.branch_code}" is not in branches.csv`); continue; }
   const n = Number(r.vacant);
@@ -125,9 +146,11 @@ for (const [i, r] of readCsv(at("data/comedk/vacant_seats.csv")).entries()) {
   const t = (vacantTotals[r.year] ??= { seats: 0, colleges: new Set() });
   t.seats += n;
   if (n > 0) t.colleges.add(r.college_code);
-  const seat = seatMap.get(`${r.college_code}|${r.branch_code}`);
+  const seat = seatMap.get(`${r.college_code}|${oneCode.get(r.branch_code)}`);
   if (seat && Number(r.year) === settings.referenceYear) seat.vacant = n;
 }
+
+for (const y of Object.keys(vacantTotals)) if (!vacantSheets.has(y)) bad(`vacant_seats.csv has ${y}, but sources/manifest.csv has no comedk-vacant sheet for it`);
 
 if (problems.length) {
   console.error(`\nData check failed with ${problems.length} problem(s):\n`);
@@ -141,7 +164,7 @@ const out = {
   rounds: rounds.map((r) => ({ ...r, records: counts[r.key] })),
   colleges, branches,
   seats: [...seatMap.values()],
-  vacant: Object.fromEntries(Object.entries(vacantTotals).map(([y, t]) => [y, { seats: t.seats, colleges: t.colleges.size }])),
+  vacant: Object.fromEntries(Object.entries(vacantTotals).map(([y, t]) => [y, { seats: t.seats, colleges: t.colleges.size, source: vacantSheets.get(y) }])),
 };
 mkdirSync(at("src/generated"), { recursive: true });
 writeFileSync(at("src/generated/comedk.json"), JSON.stringify(out));
