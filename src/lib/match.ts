@@ -29,6 +29,9 @@ export function fmt(n: number) {
   return n.toLocaleString("en-IN");
 }
 
+/** Shown wherever the box holds no usable rank. */
+export const RANK_PROMPT = "Enter a rank between 1 and 2,00,000 to see your options.";
+
 export function parseRank(input: string): number {
   const n = Number(input.replace(/[^\d]/g, ""));
   return Number.isFinite(n) && n >= 1 && n <= 200000 ? Math.floor(n) : 0;

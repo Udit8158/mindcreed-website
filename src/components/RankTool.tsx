@@ -3,7 +3,7 @@ import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { useEffect, useMemo, useState } from "react";
 import type { ToolData } from "@/lib/comedk";
-import { CHANCE_LABEL, chanceFor, fmt, parseRank, type Chance } from "@/lib/match";
+import { CHANCE_LABEL, chanceFor, fmt, parseRank, RANK_PROMPT, type Chance } from "@/lib/match";
 
 const PAGE = 25;
 const AREAS = [
@@ -21,9 +21,10 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
   // The page is static, so a shared link's settings are read after it loads.
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    const r = parseRank(q.get("rank") ?? "");
+    const asked = q.get("rank");
     /* eslint-disable react-hooks/set-state-in-effect */
-    if (r) setText(String(r));
+    // A rank we can't use stays in the box, so the example rank is never shown as theirs.
+    if (asked !== null) setText(String(parseRank(asked) || asked.replace(/[^\d]/g, "")));
     if (families.some((f) => f.id === q.get("branch"))) setFamily(q.get("branch")!);
     if (AREAS.some(([id]) => id === q.get("in"))) setArea(q.get("in")!);
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -89,7 +90,7 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
       </div>
       <div className="tool-out">
         <p className="tool-sum" aria-live="polite">
-          {!rank ? "Enter a rank between 1 and 2,00,000 to see your options."
+          {!rank ? RANK_PROMPT
             : rows.length ? <><strong>{fmt(rows.length)} options at {fmt(colleges)} {colleges === 1 ? "college" : "colleges"}</strong> for rank {fmt(rank)}: {split}. Hardest to get first.</>
             : <>Nothing here closed near {fmt(rank)} in {data.year}. {family !== "all" || area !== "all" ? "Try all branches or a wider area." : "Management quota, KCET and colleges outside COMEDK are still worth a look."}</>}
         </p>
