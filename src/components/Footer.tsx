@@ -41,7 +41,7 @@ export function Footer() {
           </div>
         </div>
         <p className="small foot-note">
-          MindCreed is an independent counselling service. It is not COMEDK, KEA or a college, and it cannot allot a seat.
+          MindCreed is an independent counselling service and cannot allot a seat.
           Closing ranks are from COMEDK&apos;s published sheets for the General Merit category. Check the official notice before you act on one.
         </p>
       </div>
