@@ -89,7 +89,7 @@ export default async function Page({ params }: Props) {
             <tr><th scope="row">COMEDK code</th><td>{c.code}</td></tr>
             {c.fee && <tr><th scope="row">COMEDK fee, <span style={{ whiteSpace: "nowrap" }}>{academicYear(c.fee.year)}</span></th><td>{c.fee.groups.map((g) => (
               <div key={g.courses[0]} style={{ marginBottom: c.fee!.groups.length > 1 ? 10 : 0 }}>
-                <strong>₹{g.total}</strong> total
+                <strong>₹{g.total}</strong> a year in total
                 <span className="place">Tuition ₹{g.tuition}{g.other === "-" ? ", no other fee listed" : `, other fee ₹${g.other}`}</span>
                 {c.fee!.groups.length > 1 && <span className="place">For {g.courses.join("; ")}</span>}
                 {g.note && <span className="place">{g.note}</span>}
