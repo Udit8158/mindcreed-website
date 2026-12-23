@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { useEffect, useMemo, useState } from "react";
+import { useShareToolRank } from "@/components/ToolRank";
 import type { ToolData } from "@/lib/comedk";
 import { CHANCE_LABEL, chanceFor, fmt, parseRank, type Chance } from "@/lib/match";
 
@@ -17,6 +18,12 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
   const [family, setFamily] = useState("all");
   const [area, setArea] = useState("all");
   const [shown, setShown] = useState(PAGE);
+  // The starting rank is only an example, so it is not passed to the callback form unless the visitor or their link chose it.
+  const [chosen, setChosen] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (parseRank(new URLSearchParams(location.search).get("rank") ?? "")) setChosen(true);
+  }, []);
 
   // The page is static, so a shared link's settings are read after it loads.
   useEffect(() => {
@@ -32,6 +39,7 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
   const rank = parseRank(text);
   function update(next: { text?: string; family?: string; area?: string }) {
     const t = next.text ?? text, f = next.family ?? family, a = next.area ?? area;
+    if (next.text !== undefined) setChosen(true);
     setText(t); setFamily(f); setArea(a); setShown(PAGE);
     const q = new URLSearchParams();
     const r = parseRank(t);
@@ -52,6 +60,8 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
     }
     return out;
   }, [data, rank, family, area]);
+  const noMatches = Boolean(rank) && rows.length === 0;
+  useShareToolRank(rank && (chosen || text !== String(start)) ? rank : undefined, noMatches);
   // Seats with no allotment in the base round are compared with another round of the same year.
   const baseCol = data.columns.findIndex((c) => c.key === `${data.year}-${data.baseRound}`);
   const fellBack = (s: number[]) => {
@@ -91,7 +101,8 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
         <p className="tool-sum" aria-live="polite">
           {!rank ? "Enter a rank between 1 and 2,00,000 to see your options."
             : rows.length ? <><strong>{fmt(rows.length)} options at {fmt(colleges)} {colleges === 1 ? "college" : "colleges"}</strong> for rank {fmt(rank)}: {split}. Hardest to get first.</>
-            : <>Nothing here closed near {fmt(rank)} in {data.year}. {family !== "all" || area !== "all" ? "Try all branches or a wider area." : "Management quota, KCET and colleges outside COMEDK are still worth a look."}</>}
+            : <>Nothing here closed near {fmt(rank)} in {data.year}. {family !== "all" || area !== "all" ? "Try all branches or a wider area." : "Management quota, KCET and colleges outside COMEDK are still worth a look."}{" "}
+              See <Link href="/services/direct-admission-bangalore">direct admission in Bangalore</Link> or <Link href="/services/kcet-counselling">KCET counselling</Link>, or <a href="#callback">ask for a callback</a>.</>}
         </p>
         {rows.length > 0 && (
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Your options">
