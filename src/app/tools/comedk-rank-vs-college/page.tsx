@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { AskForm } from "@/components/AskForm";
 import { RankTool } from "@/components/RankTool";
+import { ToolAskForm, ToolRankProvider } from "@/components/ToolRank";
 import { ChanceKey, Crumbs, FaqList, JsonLd } from "@/components/ui";
 import { TOOLS } from "@/config/tools";
 import { BANDS, BASE_ROUND, BRANCH_PAGES, COLLEGE_PAGES, FAMILIES, FIRST_YEAR, SEATS, TARGET_YEAR, TOTAL_CLOSING_RANKS, YEAR, closedAt, isBangalore, matchesFor, toolData } from "@/lib/comedk";
@@ -33,6 +33,7 @@ export default function Page() {
         <h1>COMEDK rank vs college</h1>
         <p className="lead">Type your COMEDK rank to see which colleges and branches closed near it in {YEAR}, and how each one moved between rounds. Use it to plan for {TARGET_YEAR}, and expect the numbers to move.</p>
       </div>
+      <ToolRankProvider>
       <RankTool data={toolData()} families={FAMILIES.map((f) => ({ id: f.id, label: f.label }))} />
       <ChanceKey />
       <section className="stack" style={{ paddingTop: 36 }}>
@@ -75,7 +76,8 @@ export default function Page() {
           <ul className="links">{BRANCH_PAGES.slice(0, 6).map((b) => <li key={b.code}><Link href={`/comedk-cutoff/${b.slug}`}>{b.short} cutoffs</Link></li>)}{COLLEGE_PAGES.slice(0, 5).map((c) => <li key={c.code}><Link href={`/colleges/${c.slug}`}>{c.short ?? c.name}</Link></li>)}</ul>
         </div>
       </section>
-      <AskForm placement="results" heading="Unsure how to order your options?" text="Leave your number and rank. A counsellor will call and go through the list with you." />
+      <ToolAskForm heading="Unsure how to order your options?" text="Leave your number and rank. A counsellor will call and go through the list with you." />
+      </ToolRankProvider>
       <FaqList items={faq} />
     </div>
   );
