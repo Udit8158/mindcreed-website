@@ -20,7 +20,7 @@ export default function Page() {
           <h2>What we do</h2>
           <p>Bangalore has more private engineering colleges than any family can visit. Some are excellent, some are excellent in one or two branches, and some are mainly good at advertising. We help you tell them apart, and then help you apply through COMEDK, KCET or <Link href="/services/direct-admission-bangalore">direct admission</Link>.</p>
           <h2>How we judge a college</h2>
-          <p>We interview students on camera and publish the conversation on <a href={SITE.youtube} target="_blank" rel="noopener">our YouTube channel</a>. We ask about the branch they are in, not the college in general, because that is where the differences are.</p>
+          <p>We interview students on camera and publish the conversation on <a href={SITE.youtube} target="_blank" rel="noopener">our YouTube channel</a>. We ask how placements went in their branch, and what the campus, hostel, attendance and fees are like.</p>
           <p>We read those interviews next to the closing ranks COMEDK publishes. A cutoff shows how many students wanted a seat. It doesn&apos;t show whether they were glad they took it, which is why we use both. <Link href="/data-sources">Our data page</Link> lists every sheet we use.</p>
           <h2>What we won&apos;t do</h2>
           <ul>

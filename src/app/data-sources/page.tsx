@@ -26,10 +26,10 @@ export default function Page() {
         <h2>Which ranks we show</h2>
         <p>General Merit only. COMEDK also prints closing ranks for Kalyana Karnataka (KKR) candidates, in the same sheets. For the same seat those are usually far higher, and mixing the two is how some sites end up showing a cutoff that is much too generous. In {YEAR}, COMEDK&apos;s Round 2 sheet had KKR ranks only, so you won&apos;t find a Round 2 column here.</p>
         <h2>How we compare your rank</h2>
-        <p>We use Round {BASE_ROUND} of {YEAR}. If a seat had no Round {BASE_ROUND} allotment, we use a later round, and failing that Round 1. A better rank than 90% of the closing rank counts as likely. Between that and the closing rank is borderline. Beyond it, or reached only in another round of the same year, is a stretch.</p>
+        <p>We use Round {BASE_ROUND} of {YEAR}. If a seat had no Round {BASE_ROUND} allotment, we use a later round, and failing that Round 1. A better rank than 90% of the closing rank counts as likely. Between that and the closing rank is borderline. Up to 10% beyond it, or reached only in another round of the same year, is a stretch. Anything further out we leave off the list.</p>
         <p>A closing rank is the rank of the last student who got that seat in that round. It isn&apos;t a pass mark set in advance, and it will be different next year.</p>
         <h2>Empty seats</h2>
-        <p>COMEDK lists the seats left after its final round. {Object.entries(VACANT).sort().map(([y, v]) => `In ${y} there were ${fmt(v.seats)} across ${v.colleges} colleges`).join(". ")}.</p>
+        <p>COMEDK lists the seats left after its final round.{Object.entries(VACANT).sort().map(([y, v]) => <span key={y}> In {y} there were {fmt(v.seats)} across {v.colleges} colleges (<a href={v.source} target="_blank" rel="noopener">COMEDK&apos;s {y} list</a>).</span>)}</p>
         <h2>College details</h2>
         <p>Location, founding year and type for {COLLEGES.length} colleges come from college websites and public records.</p>
         <h2 id="placements">Placement figures</h2>

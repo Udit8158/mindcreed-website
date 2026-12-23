@@ -42,7 +42,7 @@ export function OmrRank({ closings, year, start = 45000 }: { closings: number[];
           ))}
         </div>
         <p className="omr-out" aria-live="polite">
-          {rank ? <>At rank {fmt(rank)}, <strong>{fmt(open)}</strong> college and branch combinations were within reach in {year}.</> : "Type a rank or fill in the bubbles."}
+          {rank ? <><strong>{fmt(open)}</strong> college and branch combinations closed at rank {fmt(rank)} or later in {year}.</> : "Type a rank or fill in the bubbles."}
         </p>
         <button className="btn">See the colleges</button>
       </div>

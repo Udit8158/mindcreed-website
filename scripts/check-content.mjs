@@ -21,6 +21,7 @@ if (videoIds.size !== videos.length) problems.push("videos.json: the same video 
 for (const v of videos) {
   if (!/^[\w-]{11}$/.test(v.id)) problems.push(`videos.json: "${v.id}" is not a YouTube video id`);
   if (!["podcast", "comparison", "cutoff", "exam", "review", "admission"].includes(v.format)) problems.push(`videos.json ${v.id}: unknown format "${v.format}"`);
+  if (v.featured && v.format !== "podcast") problems.push(`videos.json ${v.id}: only a student interview (format "podcast") can be featured, the home page lists these as students talking about their own college`);
   for (const c of v.colleges) if (!colleges.has(c)) problems.push(`videos.json ${v.id}: unknown college ${c}`);
 }
 let last = 0;
@@ -56,6 +57,7 @@ for (const p of [...posts, ...services]) {
   if (len < 90 || len > 165) problems.push(`${p.file}: description is ${len} characters, aim for 90 to 165`);
   unique("seoTitle", d.seoTitle, p.file); unique("primaryQuery", d.primaryQuery, p.file);
   if (blog && !topics.has(d.topic)) problems.push(`${p.file}: topic "${d.topic}" is not in topics.json`);
+  if (d.videos?.[0] && p.content.includes(`<Video id="${d.videos[0]}"`)) problems.push(`${p.file}: video ${d.videos[0]} is shown at the top already, don't add it again lower down`);
   if (blog && !(d.sources ?? []).length) problems.push(`${p.file}: list at least one source`);
   for (const v of d.videos ?? []) if (!videoIds.has(v)) problems.push(`${p.file}: video ${v} is not in videos.json`);
   for (const c of d.colleges ?? []) if (!colleges.has(c)) problems.push(`${p.file}: unknown college ${c}`);

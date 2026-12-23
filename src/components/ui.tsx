@@ -21,12 +21,13 @@ export function Crumbs({ items }: { items: Crumb[] }) {
 export function ChanceMark({ chance }: { chance: Chance }) {
   return <span className="chance"><span className={`bub ${chance}`} aria-hidden />{CHANCE_LABEL[chance]}</span>;
 }
-export function ChanceKey() {
+/** `stretch={false}` where the tables below leave stretches out. */
+export function ChanceKey({ stretch = true }: { stretch?: boolean }) {
   return (
     <p className="key">
-      <span><span className="bub likely" aria-hidden /> Likely: at least 10% inside last year&apos;s closing rank</span>
+      <span><span className="bub likely" aria-hidden /> Likely: at least 10% inside the {YEAR} closing rank</span>
       <span><span className="bub borderline" aria-hidden /> Borderline: inside it, but only just</span>
-      <span><span className="bub stretch" aria-hidden /> Stretch: outside it, or only reached in a later round</span>
+      {stretch && <span><span className="bub stretch" aria-hidden /> Stretch: up to 10% outside it, or only reached in another round</span>}
     </p>
   );
 }

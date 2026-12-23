@@ -11,7 +11,7 @@ export const generateStaticParams = () => TOPIC_PAGES.map((t) => ({ topic: t.slu
 export async function generateMetadata({ params }: Props) {
   const slug = (await params).topic;
   const t = TOPIC_PAGES.find((x) => x.slug === slug);
-  return t ? pageMeta({ title: `${t.name}: Guides from MindCreed`, description: `${t.description} Guides based on our interviews and official data.`, path: `/blog/topic/${t.slug}` }) : {};
+  return t ? pageMeta({ title: `${t.name}: Guides from MindCreed`, description: `${t.description} Guides based on official data and our own videos.`, path: `/blog/topic/${t.slug}` }) : {};
 }
 export default async function Page({ params }: Props) {
   const slug = (await params).topic;

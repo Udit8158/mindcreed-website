@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AskForm } from "@/components/AskForm";
 import { CollegeName, Crumbs } from "@/components/ui";
-import { AREA_LABEL, COLLEGE_PAGES, NIRF_YEAR, YEAR, collegeSeats, findSeat, isBangalore, type College } from "@/lib/comedk";
+import { AREA_LABEL, BASE_ROUND, COLLEGE_PAGES, NIRF_YEAR, YEAR, collegeSeats, findSeat, isBangalore, type College } from "@/lib/comedk";
 import { fmt, lakh } from "@/lib/match";
 import { pageMeta } from "@/lib/seo";
 
@@ -10,7 +10,7 @@ const blr = COLLEGE_PAGES.filter(isBangalore);
 const rest = COLLEGE_PAGES.filter((c) => !isBangalore(c));
 export const metadata = pageMeta({
   title: `Engineering Colleges in Bangalore: COMEDK ${YEAR} Cutoffs`,
-  description: `${blr.length} private engineering colleges in and around Bangalore that take COMEDK ranks, listed by area with their ${YEAR} CSE cutoffs and branches. Plus ${rest.length} across Karnataka.`,
+  description: `COMEDK ${YEAR} CSE cutoffs for ${blr.length} private engineering colleges in and around Bangalore, listed by area, with branches and median salary. Plus ${rest.length} across Karnataka.`,
   path,
 });
 
@@ -25,7 +25,7 @@ function List({ colleges }: { colleges: College[] }) {
             return (
               <tr key={c.code}>
                 <th scope="row"><CollegeName college={c} /></th>
-                <td className="n">{cse ? fmt(cse.base) : "–"}</td>
+                <td className="n">{cse ? fmt(cse.base) : "–"}{cse && cse.baseRound !== BASE_ROUND && <span className="place">Round {cse.baseRound}</span>}</td>
                 <td className="n">{c.placement ? <>{lakh(c.placement.batches[0].median)}{c.placement.year < NIRF_YEAR && "*"}</> : "–"}</td>
                 <td className="n hide-s">{collegeSeats(c.code).length}</td>
                 <td className="n hide-s">{c.established ?? "–"}</td>
@@ -44,7 +44,7 @@ export default function Page() {
       <Crumbs items={[{ name: "Colleges", path }]} />
       <div className="section-head">
         <h1>Engineering colleges in Bangalore under COMEDK</h1>
-        <p className="lead">{blr.length} colleges in and around the city took COMEDK ranks in {YEAR}. They are grouped by part of town, because a two-hour commute each way is a real cost, and sorted by how hard they were to get into.</p>
+        <p className="lead">{blr.length} colleges in and around the city had three or more branches with a COMEDK closing rank in {YEAR}. They are grouped by part of town, because a two-hour commute each way is a real cost, and sorted by how hard CSE was to get in Round {BASE_ROUND}. Where CSE has no Round {BASE_ROUND} rank, we go by the hardest branch that does.</p>
       </div>
       <ul className="links">{Object.entries(AREA_LABEL).map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}<li><a href="#karnataka">Rest of Karnataka</a></li></ul>
       {Object.entries(AREA_LABEL).map(([id, label]) => (
@@ -58,7 +58,7 @@ export default function Page() {
         <h2>Rest of Karnataka</h2>
         <List colleges={rest} />
       </section>
-      <p className="small">Closing ranks are COMEDK General Merit. Median salary is what each college told NIRF, the government&apos;s ranking body, for its {NIRF_YEAR - 2}-{String(NIRF_YEAR - 1).slice(2)} graduates, all branches together. A star means one batch earlier. A dash means we haven&apos;t found the college&apos;s NIRF sheet. <Link href="/data-sources">Every sheet we used</Link>.</p>
+      <p className="small">Closing ranks are COMEDK General Merit, from Round {BASE_ROUND} unless marked. Colleges with no Round {BASE_ROUND} allotment at all come last in each list. Median salary is what each college told NIRF, the government&apos;s ranking body, for its {NIRF_YEAR - 2}-{String(NIRF_YEAR - 1).slice(2)} graduates, all branches together. A star means one batch earlier. A dash means we haven&apos;t found the college&apos;s NIRF sheet. <Link href="/data-sources">Every sheet we used</Link>.</p>
     </div>
   );
 }

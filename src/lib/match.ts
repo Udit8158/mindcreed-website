@@ -8,13 +8,13 @@ export const CHANCE_LABEL: Record<Chance, string> = {
 };
 
 /**
- * How a rank compares with what a seat closed at last year.
+ * How a rank compares with what a seat closed at in the reference year.
  *
  * `base` is the reference round's closing rank, `loosest` the highest closing
  * rank the seat reached in any round that year.
  *   likely      at least 10% inside the closing rank
  *   borderline  inside it, but by less than 10%
- *   stretch     outside it, but a later round reached this far, or within 10%
+ *   stretch     outside it by up to 10%, or another round that year reached this far
  */
 export function chanceFor(rank: number, base: number, loosest: number): Chance | null {
   if (rank <= base * 0.9) return "likely";

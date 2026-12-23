@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
   const crumbs = [{ name: "Blog", path: "/blog" }, ...(TOPIC_PAGES.includes(topic) ? [{ name: topic.name, path: `/blog/topic/${topic.slug}` }] : []), { name: p.title, path }];
   return (
     <div className="wrap section first">
-      <JsonLd data={[articleLd({ ...p, path }), ...(main?.published ? [videoLd({ ...main, published: main.published, description: p.description })] : [])]} />
+      <JsonLd data={[articleLd({ ...p, path }), ...(main?.published ? [videoLd({ ...main, published: main.published, description: main.title })] : [])]} />
       <Crumbs items={crumbs} />
       <div className="article">
         <article className="stack">

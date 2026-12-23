@@ -27,7 +27,7 @@ Almost everything is a text file or a spreadsheet. Save it, and the site picks i
 | --- | --- |
 | Write a blog post | Add `content/blog/my-post.mdx`. Copy the top block from another post. The file name is the web address. Put `draft: true` in it to keep it hidden. |
 | Edit a service page | `content/services/*.mdx` |
-| Add a YouTube video | Add a line to `content/videos.json`. List the college codes and it also shows on those college pages. |
+| Add a YouTube video | Add a line to `content/videos.json`. List the college codes and it also shows on those college pages. Use `"format": "podcast"` only for a conversation with a student: those are the videos shown as "Hear it from students". Add `"featured": true` to a podcast to put it on the home page. |
 | Fix a college's name or area | `data/colleges.csv` |
 | Add or update a college's placement figures | See [Placement figures](#placement-figures) |
 | Add new COMEDK cutoffs | See [New COMEDK results](#new-comedk-results) |
@@ -84,7 +84,8 @@ of the year. Every table, rank page and college page updates on the next build.
 Once a new year's Round 3 is in:
 
 1. Set `referenceYear` and `targetYear` in `data/comedk/settings.json`.
-2. Add any new college or branch codes. The build names the ones it doesn't know.
+2. Add any new college or branch codes. The build names the ones it doesn't know. If COMEDK only
+   renamed a branch's code, give the new code the same name and the two histories are joined.
 3. Read through `content/rank-bands.json`, since the advice names colleges and years.
 4. Search `content/` for the old year and update the posts.
 
