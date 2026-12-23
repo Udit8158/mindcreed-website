@@ -33,7 +33,7 @@ export default function Home() {
         <div className="stack">
           <h1>Engineering admission help for Bangalore&apos;s private colleges</h1>
           <p className="lead">MindCreed is an admission consultancy in Bangalore. We help you work out which engineering colleges are realistic, then apply through COMEDK, KCET or direct admission.</p>
-          <p>Start with your rank. If you don&apos;t have one yet, or it isn&apos;t what you hoped for, ask us to call you.</p>
+          <p>Start with your rank. If you don&apos;t have one yet, or it isn&apos;t what you hoped for, <a href="#callback">ask us to call you</a>.</p>
         </div>
         <OmrRank closings={SEATS.map((s) => s.base)} year={YEAR} />
         <div className="actions"><Link href="/services/direct-admission-bangalore" className="btn plain">About direct admission</Link><Link href="/services/comedk-counselling" className="btn plain">About COMEDK counselling</Link></div>
