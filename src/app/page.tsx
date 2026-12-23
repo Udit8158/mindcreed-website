@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AskForm } from "@/components/AskForm";
+import { Edge } from "@/components/Edge";
 import { OmrRank } from "@/components/OmrRank";
 import { PostList } from "@/components/PostList";
 import { ServiceList } from "@/components/ServiceList";
@@ -82,6 +83,8 @@ export default function Home() {
           <p><Link href="/about">More about how we work</Link></p>
         </div>
       </section>
+
+      <Edge />
 
       {POSTS.length > 0 && (
         <section className="wrap section">

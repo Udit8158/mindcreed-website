@@ -22,6 +22,7 @@ for (const v of videos) {
   if (!/^[\w-]{11}$/.test(v.id)) problems.push(`videos.json: "${v.id}" is not a YouTube video id`);
   if (!["podcast", "comparison", "cutoff", "exam", "review", "admission"].includes(v.format)) problems.push(`videos.json ${v.id}: unknown format "${v.format}"`);
   if (v.featured && v.format !== "podcast") problems.push(`videos.json ${v.id}: only a student interview (format "podcast") can be featured, the home page lists these as students talking about their own college`);
+  if ((v.format === "podcast") !== Boolean(v.at)) problems.push(`videos.json ${v.id}: "at" is the college the student is from, so every podcast needs it and nothing else has it`);
   for (const c of v.colleges) if (!colleges.has(c)) problems.push(`videos.json ${v.id}: unknown college ${c}`);
 }
 let last = 0;

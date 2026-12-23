@@ -27,6 +27,8 @@ export type Service = {
 export type Video = {
   id: string; title: string; published: string | null; durationSeconds: number | null; views: number | null; viewsAsOf: string | null;
   format: string; colleges: string[]; featured?: boolean;
+  /** Podcasts only: the short name of the college the student is from. */
+  at?: string;
 };
 
 function load(dir: string) {
@@ -59,6 +61,11 @@ export const VIDEOS = videoList as Video[];
  * cutoff explainers and management quota videos are MindCreed talking, not a student.
  */
 export const PODCASTS = VIDEOS.filter((v) => v.format === "podcast");
+/** Each college we've interviewed a student from, with its newest interview. Most watched colleges first. */
+export const INTERVIEWED = [...new Set(PODCASTS.map((v) => v.at!))].map((name) => {
+  const own = PODCASTS.filter((v) => v.at === name).sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
+  return { name, video: own[0].id, views: own.reduce((sum, v) => sum + (v.views ?? 0), 0) };
+}).sort((a, b) => b.views - a.views);
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const getVideo = (id: string) => VIDEOS.find((v) => v.id === id);
