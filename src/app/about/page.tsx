@@ -31,8 +31,6 @@ export default function Page() {
           {(BUSINESS.howWeArePaid || BUSINESS.collegeTies) && <h2>How we are paid</h2>}
           {BUSINESS.howWeArePaid && <p>{BUSINESS.howWeArePaid}</p>}
           {BUSINESS.collegeTies && <p>{BUSINESS.collegeTies}</p>}
-          <h2>What we are not</h2>
-          <p>We are not COMEDK, KEA, VTU or a college, and we don&apos;t speak for any of them. Some colleges, RVCE and BMSCE among them, say plainly that they don&apos;t deal with consultants. You apply to those colleges yourself, and we help you prepare. When a date or a rule matters, check the official notice.</p>
         </div>
       </div>
       <div className="section"><AskForm placement="contact" /></div>
