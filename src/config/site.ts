@@ -28,7 +28,9 @@ export const SITE = {
  * Fill them in with plain sentences and they appear on the About and Contact
  * pages. "How are you paid?" is the question parents most want answered.
  */
-export const BUSINESS: { howWeArePaid: string | null; collegeTies: string | null; address: string | null; hours: string | null } = {
+export const BUSINESS: { experience: string | null; howWeArePaid: string | null; collegeTies: string | null; address: string | null; hours: string | null } = {
+  /** Given by MindCreed in December 2026. Shown on the home page. */
+  experience: "10+ years",
   howWeArePaid: null,
   collegeTies: null,
   address: null,

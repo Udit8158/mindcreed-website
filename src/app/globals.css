@@ -142,6 +142,14 @@ td.base { font-weight: 600; }
 .steps > li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--omr); color: var(--omr-ink); display: grid; place-items: center; font-size: .92rem; padding-top: 3px; line-height: 1; }
 .steps > li > * { grid-column: 2; }
 .steps p { color: var(--muted); }
+.facts { margin: 0; display: grid; gap: 28px; }
+.facts dt { font: 650 clamp(2rem, 4.4vw, 2.8rem)/1.05 var(--display); letter-spacing: -.015em; color: var(--pen); }
+.facts dd { margin: 8px 0 0; }
+/* College names set large. The slash belongs to the name before it, so a line never starts with one. */
+.wall { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 16px; font: 600 clamp(1.3rem, 2.5vw, 1.6rem)/1.35 var(--display); }
+.wall li:not(:last-child)::after { content: "/"; margin-left: 12px; color: var(--omr); font-weight: 400; }
+.wall a { color: var(--ink); text-decoration-color: #aab1c4; text-underline-offset: 5px; }
+.wall a:hover { color: var(--pen); text-decoration-color: currentColor; }
 
 /* ── Videos ──────────────────────────────────────────────────────────────── */
 .vids { list-style: none; display: grid; gap: 34px 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
