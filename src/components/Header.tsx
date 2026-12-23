@@ -16,10 +16,11 @@ export function Header() {
       <div className="wrap head-in">
         <Link href="/" className="logo"><Mark />{SITE.name}</Link>
         <nav className="nav" aria-label="Main">{links}</nav>
-        <Link href="/contact" className="btn">Get a callback</Link>
+        {/* On /contact the link goes nowhere new, so take the reader back up to the form. */}
+        <Link href="/contact" className="btn" onClick={() => { if (path === "/contact") window.scrollTo(0, 0); }}>Get a callback</Link>
         <details className="menu" ref={menu}>
           <summary>Menu</summary>
-          <nav aria-label="Main">{links}<Link href="/contact" className="btn">Get a callback</Link></nav>
+          <nav aria-label="Main">{links}</nav>
         </details>
       </div>
     </header>

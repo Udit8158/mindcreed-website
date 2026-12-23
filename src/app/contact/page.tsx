@@ -1,4 +1,5 @@
 import { AskForm } from "@/components/AskForm";
+import { ContactLink } from "@/components/ContactLink";
 import { Crumbs } from "@/components/ui";
 import { BUSINESS, SITE, whatsappLink } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
@@ -18,8 +19,8 @@ export default function Page() {
         <section className="stack">
           <h2>Reach us directly</h2>
           <div className="table-wrap"><table><tbody>
-            <tr><th scope="row">WhatsApp</th><td><a href={whatsappLink("Hi MindCreed, I'd like help with engineering admission in Karnataka.")} target="_blank" rel="noopener">Message {SITE.phoneDisplay}</a></td></tr>
-            <tr><th scope="row">Phone</th><td><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></td></tr>
+            <tr><th scope="row">WhatsApp</th><td><ContactLink href={whatsappLink("Hi MindCreed, I'd like help with engineering admission in Karnataka.")} placement="contact">Message {SITE.phoneDisplay}</ContactLink></td></tr>
+            <tr><th scope="row">Phone</th><td><ContactLink href={SITE.phoneHref} placement="contact">{SITE.phoneDisplay}</ContactLink></td></tr>
             <tr><th scope="row">YouTube</th><td><a href={SITE.youtube} target="_blank" rel="noopener">@mindcreed23</a></td></tr>
             {BUSINESS.address && <tr><th scope="row">Office</th><td>{BUSINESS.address}</td></tr>}
             {BUSINESS.hours && <tr><th scope="row">Hours</th><td>{BUSINESS.hours}</td></tr>}
