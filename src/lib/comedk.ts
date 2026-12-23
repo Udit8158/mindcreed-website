@@ -5,12 +5,15 @@ import { chanceFor, type Chance } from "./match";
 
 export type Family = "cse" | "cse_spec" | "electronics" | "core" | "design";
 export type Batch = { batch: string; median: number; placed: number; graduated: number; higher: number | null };
+/** COMEDK's yearly sheet, as printed. `other` is "-" where it lists none. */
+export type Fee = { year: number; source: string; groups: { tuition: string; other: string; total: string; note: string | null; courses: string[] }[] };
 export type College = {
   code: string; slug: string; name: string; short: string | null;
   locality: string | null; city: string | null; area: string | null;
   established: number | null; type: string | null; website: string | null; about: string | null;
   /** What the college itself reported to NIRF, all branches together. Newest batch first, medians in lakh. */
   placement: { year: number; source: string; note: string | null; batches: Batch[] } | null;
+  fee: Fee | null;
   sources: string[]; confidence: "high" | "medium" | "low";
 };
 export type Branch = { code: string; slug: string; name: string; short: string; family: Family };

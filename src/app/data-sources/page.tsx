@@ -11,6 +11,8 @@ export const metadata = pageMeta({
   path: "/data-sources",
 });
 export default function Page() {
+  const withFee = COLLEGES.filter((c) => c.fee !== null);
+  const fee = withFee[0]?.fee;
   return (
     <div className="wrap section first stack">
       <Crumbs items={[{ name: "Where our numbers come from", path: "/data-sources" }]} />
@@ -30,6 +32,8 @@ export default function Page() {
         <p>A closing rank is the rank of the last student who got that seat in that round. It isn&apos;t a pass mark set in advance, and it will be different next year.</p>
         <h2>Empty seats</h2>
         <p>COMEDK lists the seats left after its final round.{Object.entries(VACANT).sort().map(([y, v]) => <span key={y}> In {y} there were {fmt(v.seats)} across {v.colleges} colleges (<a href={v.source} target="_blank" rel="noopener">COMEDK&apos;s {y} list</a>).</span>)}</p>
+        <h2 id="fees">COMEDK fees</h2>
+        <p>The fee on a college page is copied course by course from COMEDK&apos;s seat and fee sheet{fee && <> (<a href={fee.source} target="_blank" rel="noopener">{fee.year} sheet, PDF</a>)</>}. It was issued before Round 1, and COMEDK says the information is subject to change. {withFee.length} of the colleges here are in it. For the others we show no fee.</p>
         <h2>College details</h2>
         <p>Location, founding year and type for {COLLEGES.length} colleges come from college websites and public records.</p>
         <h2 id="placements">Placement figures</h2>

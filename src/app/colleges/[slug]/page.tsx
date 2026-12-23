@@ -12,6 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => COLLEGE_PAGES.map((c) => ({ slug: c.slug }));
 const TYPE: Record<string, string> = { private: "Private, affiliated", autonomous: "Private, autonomous", deemed: "Deemed university", university: "Private university", government: "Government" };
+const academicYear = (y: number) => `${y}-${String(y + 1).slice(2)}`;
 const find = (slug: string) => { const c = getCollegeBySlug(slug); return c && COLLEGE_PAGES.includes(c) ? c : null; };
 
 function VideoLinks({ videos }: { videos: Video[] }) {
@@ -86,8 +87,17 @@ export default async function Page({ params }: Props) {
             {c.type && <tr><th scope="row">Type</th><td>{TYPE[c.type] ?? c.type}</td></tr>}
             {c.established && <tr><th scope="row">Founded</th><td>{c.established}</td></tr>}
             <tr><th scope="row">COMEDK code</th><td>{c.code}</td></tr>
+            {c.fee && <tr><th scope="row">COMEDK fee, <span style={{ whiteSpace: "nowrap" }}>{academicYear(c.fee.year)}</span></th><td>{c.fee.groups.map((g) => (
+              <div key={g.courses[0]} style={{ marginBottom: c.fee!.groups.length > 1 ? 10 : 0 }}>
+                <strong>₹{g.total}</strong> total
+                <span className="place">Tuition ₹{g.tuition}{g.other === "-" ? ", no other fee listed" : `, other fee ₹${g.other}`}</span>
+                {c.fee!.groups.length > 1 && <span className="place">For {g.courses.join("; ")}</span>}
+                {g.note && <span className="place">{g.note}</span>}
+              </div>
+            ))}</td></tr>}
             {c.website && <tr><th scope="row">Website</th><td><a href={c.website} rel="noopener nofollow" target="_blank">{new URL(c.website).hostname.replace("www.", "")}</a></td></tr>}
           </tbody></table></div>
+          {c.fee && <p className="small">The fee is from <a href={c.fee.source} target="_blank" rel="noopener">COMEDK&apos;s {c.fee.year} seat and fee sheet</a>, issued before Round 1 and subject to change. It says colleges may also collect university fees, and up to ₹20,000 a year per student for special skill labs. The {academicYear(c.fee.year + 1)} fee isn&apos;t out yet.</p>}
           <h2>Placements</h2>
           {c.placement ? (<>
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Placements by graduating batch"><table>
