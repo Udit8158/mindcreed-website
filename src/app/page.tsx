@@ -13,15 +13,15 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Engineering Admission Consultants in Bangalore | MindCreed",
-  description: "MindCreed helps students choose and apply to private engineering colleges in Bangalore through COMEDK, KCET or direct admission. Check your rank or get a call.",
+  description: "MindCreed helps students choose and apply to private engineering colleges across Karnataka through COMEDK, KCET or direct admission. Check your rank or get a call.",
   path: "/",
 });
 
 const faq = [
-  { q: "What does MindCreed do?", a: "We help students and parents with engineering admission in Bangalore: reading your rank, choosing colleges and branches, planning your options for COMEDK or KCET, and applying directly to private colleges through management quota." },
+  { q: "What does MindCreed do?", a: "We help students and parents with engineering admission in Karnataka: reading your rank, choosing colleges and branches, planning your options for COMEDK or KCET, and applying directly to private colleges through management quota." },
   { q: "Can you guarantee me a seat?", a: "No, and be careful with anyone who says they can. COMEDK and KEA allot counselling seats by rank, and the college decides on its own management seats. Some colleges, including RVCE and BMSCE, say they don't deal with consultants at all, so you apply to them yourself and we help you prepare." },
   { q: "I have a low COMEDK rank. Is it worth calling?", a: "Yes. Check the rank tool first, because more colleges are open at higher ranks than most people expect. If nothing there suits you, we can talk about KCET, later rounds and direct admission." },
-  { q: "Do you only work with Bangalore colleges?", a: "Private engineering colleges in and around Bangalore are what we know best. The rank tool and cutoff tables cover COMEDK colleges across Karnataka." },
+  { q: "Do you only work with Bangalore colleges?", a: "No. We work with private engineering colleges across Karnataka, not only in and around Bangalore. The rank tool and cutoff tables cover COMEDK colleges across the state too." },
 ];
 
 export default function Home() {
@@ -31,7 +31,7 @@ export default function Home() {
     <>
       <div className="wrap section first split hero">
         <div className="stack">
-          <h1>Engineering admission help for Bangalore&apos;s private colleges</h1>
+          <h1>Engineering admission help for Karnataka&apos;s private colleges</h1>
           <p className="lead">MindCreed is an admission consultancy in Bangalore. We help you work out which engineering colleges are realistic, then apply through COMEDK, KCET or direct admission.</p>
           <p>Start with your rank. If you don&apos;t have one yet, or it isn&apos;t what you hoped for, <a href="#callback">ask us to call you</a>.</p>
         </div>
