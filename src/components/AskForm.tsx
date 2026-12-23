@@ -1,0 +1,69 @@
+"use client";
+import { track } from "@vercel/analytics";
+import { useId, useState } from "react";
+import { SITE, whatsappLink } from "@/config/site";
+import { isValidPhone, normalizePhone, type LeadResponse, type Placement } from "@/lib/leads";
+import { fmt, parseRank } from "@/lib/match";
+
+type Props = { placement: Placement; heading?: string; text?: string; rank?: number; college?: { code: string; name: string } };
+
+/** The one form on the site. Only the phone number is required. */
+export function AskForm({ placement, heading = "Talk it through with a counsellor", text = "Leave your number and we'll call you back. Add your rank if you have one, so the call starts in the right place.", rank, college }: Props) {
+  const id = useId();
+  const [phone, setPhone] = useState("");
+  const [typed, setTyped] = useState<string | null>(null);
+  const [state, setState] = useState<"idle" | "sending" | "saved" | "unsaved">("idle");
+  const [error, setError] = useState("");
+  const rankText = typed ?? (rank ? String(rank) : "");
+  const rankValue = parseRank(rankText);
+  const message = `Hi MindCreed, I'd like help with ${college ? `admission to ${college.name}` : "engineering admission in Bangalore"}.${rankValue ? ` My COMEDK rank is ${fmt(rankValue)}.` : ""}`;
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const trap = new FormData(e.currentTarget).get("website");
+    if (!isValidPhone(phone)) return setError("Enter a 10-digit Indian mobile number.");
+    setError(""); setState("sending");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: normalizePhone(phone), rank: rankValue, placement, collegeCode: college?.code, collegeName: college?.name, path: location.pathname, website: trap }),
+      });
+      const body = (await res.json()) as LeadResponse;
+      if (!body.ok) { setError(body.error); return setState("idle"); }
+      track("lead_submit", { placement, rank: rankValue, stored: body.stored });
+      setState(body.stored ? "saved" : "unsaved");
+    } catch {
+      setError("That didn't send. Check your connection and try again, or message us on WhatsApp."); setState("idle");
+    }
+  }
+
+  const whatsapp = <a href={whatsappLink(message)} target="_blank" rel="noopener" onClick={() => track("whatsapp", { placement })}>WhatsApp</a>;
+  return (
+    <section className="ask" id="callback" aria-labelledby={`${id}-h`}>
+      <h2 id={`${id}-h`}>{state === "saved" ? "We have your number" : state === "unsaved" ? "One more step" : heading}</h2>
+      <div aria-live="polite">
+        {state === "saved" && <p style={{ marginTop: 10 }}>We&apos;ll call you on {normalizePhone(phone)}. If you&apos;d rather start now, message us on {whatsapp}.</p>}
+        {state === "unsaved" && <p style={{ marginTop: 10 }}>We couldn&apos;t save your number just now. Please send it to us on {whatsapp} or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.</p>}
+      </div>
+      {(state === "idle" || state === "sending") && (
+        <>
+          <p style={{ marginTop: 10 }}>{text}</p>
+          <form onSubmit={submit} noValidate>
+            <div className="fld">
+              <label htmlFor={`${id}-p`}>Mobile number</label>
+              <input id={`${id}-p`} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-e` : undefined} required />
+            </div>
+            <div className="fld">
+              <label htmlFor={`${id}-r`}>COMEDK rank (optional)</label>
+              <input id={`${id}-r`} inputMode="numeric" value={rankText} onChange={(e) => setTyped(e.target.value)} />
+            </div>
+            <div className="trap" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+            <button className="btn" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Request a callback"}</button>
+            {error && <p className="err" id={`${id}-e`} role="alert">{error}</p>}
+          </form>
+          <p className="small" style={{ marginTop: 14 }}>Prefer to message? Use {whatsapp} or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>. <a href="/privacy">How we use your number</a>.</p>
+        </>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,95 @@
+code,slug,name,short_name,family
+CS,cse,Computer Science and Engineering,CSE,cse
+IS,information-science,Information Science and Engineering,ISE,cse_spec
+AI,ai-ml,Artificial Intelligence and Machine Learning,AI & ML,cse_spec
+CI,cse-ai-ml,CSE (Artificial Intelligence and Machine Learning),CSE (AI & ML),cse_spec
+CD,cse-data-science,CSE (Data Science),CSE (Data Science),cse_spec
+CY,cse-cyber-security,CSE (Cyber Security),CSE (Cyber Security),cse_spec
+IC,cse-iot-cyber-security,CSE (IoT and Cyber Security including Blockchain),CSE (IoT & Cyber Security),cse_spec
+AD,ai-data-science,Artificial Intelligence and Data Science,AI & Data Science,cse_spec
+CB,computer-science-business-systems,Computer Science and Business Systems,CSBS,cse_spec
+CG,computer-science-design,Computer Science and Design,CS & Design,cse_spec
+CA,cse-ai,CSE (Artificial Intelligence),CSE (AI),cse_spec
+CAD,cse-ai-data-science,CSE (AI and Data Science),CSE (AI & DS),cse_spec
+CP,cse-ai-data-science-cp,CSE (AI and Data Science),CSE (AI & DS),cse_spec
+CO,cse-iot,CSE (IoT),CSE (IoT),cse_spec
+CSI,cse-iot-csi,CSE (IoT),CSE (IoT),cse_spec
+CE,computer-engineering,Computer Engineering,Computer Engg,cse_spec
+CBD,cst-big-data,Computer Science and Technology (Big Data),CST (Big Data),cse_spec
+CCC,cse-cloud-computing,CSE (Cloud Computing),CSE (Cloud),cse_spec
+CIT,computer-science-information-technology,Computer Science and Information Technology,CS & IT,cse_spec
+CN,computer-science-technology,Computer Science and Technology,CST,cse_spec
+CST,computer-science-technology-cst,Computer Science and Technology,CST,cse_spec
+CNW,cse-networks,CSE (Networks),CSE (Networks),cse_spec
+CR,computer-science,Computer Science,Computer Science,cse_spec
+CSB,cse-blockchain,CSE (Blockchain),CSE (Blockchain),cse_spec
+CSD,cst-devops,Computer Science and Technology (DevOps),CST (DevOps),cse_spec
+CX,cyber-security,Cyber Security,Cyber Security,cse_spec
+DS,data-science,Data Science,Data Science,cse_spec
+AIF,cse-ai-future-technologies,CSE (AI and Future Technologies),CSE (AI & Future Tech),cse_spec
+FSD,cse-full-stack,CSE (Full Stack Development),CSE (Full Stack),cse_spec
+SPE,cse-software-product,CSE (Software Product Engineering),CSE (Software Product),cse_spec
+QC,quantum-computing,Quantum Computing,Quantum Computing,cse_spec
+IAR,it-ar-vr,Information Technology (AR and VR),IT (AR/VR),cse_spec
+IDA,it-data-analytics,Information Technology (Data Analytics),IT (Data Analytics),cse_spec
+IFS,information-science-ifs,Information Science,Information Science,cse_spec
+INT,information-technology,Information Technology,IT,cse_spec
+IST,information-science-technology,Information Science and Technology,IST,cse_spec
+ITE,information-technology-engineering,Information Technology and Engineering,IT & Engg,cse_spec
+RI,robotics-ai,Robotics and Artificial Intelligence,Robotics & AI,cse_spec
+EEC,electrical-computer-science,Electrical Engineering and Computer Science,EECS,cse_spec
+UE,electronics-computer,Electronics and Computer Engineering,Electronics & Computer,cse_spec
+EC,ece,Electronics and Communication Engineering,ECE,electronics
+EE,eee,Electrical and Electronics Engineering,EEE,electronics
+ECE,electrical-computer,Electrical and Computer Engineering,Electrical & Computer,electronics
+ECV,ece-vlsi-ecv,ECE (VLSI Design and Technology),ECE (VLSI),electronics
+ED,ece-vlsi,ECE (VLSI Design and Technology),ECE (VLSI),electronics
+EES,electronics-vlsi-embedded,Electronics Engineering (VLSI and Embedded Systems),Electronics (VLSI & Embedded),electronics
+EI,electronics-instrumentation,Electronics and Instrumentation Engineering,EIE,electronics
+EIE,electronics-instrumentation-technology,Electronics and Instrumentation Engineering (Instrumentation Technology),EIE (Inst. Tech),electronics
+ELE,electronics,Electronics Engineering,Electronics,electronics
+ET,electronics-telecommunication,Electronics and Telecommunication Engineering,ETE,electronics
+MD,medical-electronics,Medical Electronics Engineering,Medical Electronics,electronics
+VD,electronics-vlsi-vd,Electronics Engineering (VLSI Design and Technology),Electronics (VLSI),electronics
+VL,electronics-vlsi,Electronics Engineering (VLSI Design and Technology),Electronics (VLSI),electronics
+VLS,vlsi,VLSI,VLSI,electronics
+ME,mechanical,Mechanical Engineering,Mechanical,core
+CV,civil,Civil Engineering,Civil,core
+AE,aeronautical,Aeronautical Engineering,Aeronautical,core
+AS,aerospace,Aerospace Engineering,Aerospace,core
+MAE,mechanical-aerospace,Mechanical and Aerospace Engineering,Mech & Aerospace,core
+AM,automation-robotics-am,Automation and Robotics Engineering,Automation & Robotics,core
+AR,automation-robotics,Automation and Robotics Engineering,Automation & Robotics,core
+RA,robotics-automation,Robotics and Automation,Robotics & Automation,core
+RBE,robotic-engineering,Robotic Engineering,Robotic Engg,core
+ROB,robotics,Robotics,Robotics,core
+AU,automobile,Automobile Engineering,Automobile,core
+AVE,automotive,Automotive Engineering,Automotive,core
+MR,marine,Marine Engineering,Marine,core
+MT,mechatronics,Mechatronics Engineering,Mechatronics,core
+IM,industrial-engineering-management,Industrial Engineering and Management,IEM,core
+CH,chemical,Chemical Engineering,Chemical,core
+BT,biotechnology,Biotechnology,Biotechnology,core
+BM,biomedical,Biomedical Engineering,Biomedical,core
+AG,agricultural,Agricultural Engineering,Agricultural,core
+AL,agricultural-al,Agricultural Engineering,Agricultural,core
+DE,design-engineering,Design Engineering,Design Engg,core
+BD,bachelor-of-design,Bachelor of Design,B.Des,design
+DC,bdes-communication,Bachelor of Design (Communication and Design),B.Des (Communication),design
+DF,bdes-fashion,Bachelor of Design (Fashion Design),B.Des (Fashion),design
+DI,bdes-industrial,Bachelor of Design (Industrial Design),B.Des (Industrial),design
+BP,bachelor-of-planning,Bachelor of Planning,B.Plan,design
+IMP,integrated-masters-planning,Integrated Masters in Planning,M.Plan (Integrated),design
+CM,computer-communication,Computer and Communication Engineering,Computer & Communication,cse_spec
+ES,electronics-computer-science,Electronics and Computer Science,Electronics & CS,cse_spec
+CK,civil-kannada,Civil Engineering (Kannada medium),Civil (Kannada),core
+CCA,civil-computer-application,Civil Engineering with Computer Application,Civil with Computer Application,core
+CCS,civil-construction-sustainability,Civil Construction and Sustainability Engineering,Civil (Sustainability),core
+IP,industrial-production,Industrial and Production Engineering,Industrial & Production,core
+CC,ceramic-cement,Ceramic and Cement Technology,Ceramic & Cement,core
+TX,textile,Textile Technology,Textile,core
+BDC,bdes-communication-bdc,Bachelor of Design (Communication and Design),B.Des (Communication),design
+BID,bdes-industrial-bid,Bachelor of Design (Industrial Design),B.Des (Industrial),design
+BFD,bdes-fashion-bfd,Bachelor of Design (Fashion Design),B.Des (Fashion),design
+DL,bdes-lifestyle,Bachelor of Design (Lifestyle and Accessory Design),B.Des (Lifestyle),design
+BLD,bdes-lifestyle-bld,Bachelor of Design (Lifestyle and Accessory Design),B.Des (Lifestyle),design

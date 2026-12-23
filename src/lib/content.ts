@@ -1,0 +1,72 @@
+import "server-only";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import matter from "gray-matter";
+import { evaluate } from "@mdx-js/mdx";
+import * as runtime from "react/jsx-runtime";
+import remarkGfm from "remark-gfm";
+import rehypeSlug from "rehype-slug";
+import topics from "../../content/topics.json";
+import videoList from "../../content/videos.json";
+
+const CONTENT = join(process.cwd(), "content");
+export type Faq = { q: string; a: string };
+export type SourceLink = { label: string; url?: string };
+export type Topic = { slug: string; name: string; description: string };
+export const TOPICS = topics as Topic[];
+
+export type Post = {
+  slug: string; title: string; seoTitle: string; description: string; summary: string;
+  topic: string; published: string; updated: string; videos: string[]; colleges: string[];
+  sources: SourceLink[]; faq: Faq[]; readMinutes: number; headings: { id: string; text: string }[]; body: string;
+};
+export type Service = {
+  slug: string; title: string; name: string; seoTitle: string; description: string; summary: string;
+  order: number; faq: Faq[]; related: string[]; topic: string; body: string;
+};
+export type Video = {
+  id: string; title: string; published: string | null; durationSeconds: number | null; views: number | null; viewsAsOf: string | null;
+  format: string; colleges: string[]; featured?: boolean;
+};
+
+function load(dir: string) {
+  return readdirSync(join(CONTENT, dir)).filter((f) => f.endsWith(".mdx")).map((f) => {
+    const { data, content } = matter(readFileSync(join(CONTENT, dir, f), "utf8"));
+    return { slug: f.replace(/\.mdx$/, ""), data, body: content };
+  });
+}
+const day = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ""));
+const slugify = (s: string) => s.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s/g, "-");
+
+export const POSTS: Post[] = load("blog").filter((p) => !p.data.draft).map(({ slug, data, body }) => ({
+  slug, title: data.title, seoTitle: data.seoTitle ?? data.title, description: data.description, summary: data.summary,
+  topic: data.topic, published: day(data.published), updated: day(data.updated ?? data.published),
+  videos: data.videos ?? [], colleges: data.colleges ?? [], sources: data.sources ?? [], faq: data.faq ?? [],
+  readMinutes: Math.max(2, Math.round(body.split(/\s+/).length / 210)),
+  headings: [...body.matchAll(/^## (.+)$/gm)].map((m) => ({ text: m[1].trim(), id: slugify(m[1]) })),
+  body,
+})).sort((a, b) => b.published.localeCompare(a.published) || a.title.localeCompare(b.title));
+
+export const SERVICES: Service[] = load("services").map(({ slug, data, body }) => ({
+  slug, title: data.title, name: data.name, seoTitle: data.seoTitle, description: data.description, summary: data.summary,
+  order: data.order, faq: data.faq ?? [], related: data.related ?? [], topic: data.topic, body,
+})).sort((a, b) => a.order - b.order);
+
+export const VIDEOS = videoList as Video[];
+export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
+export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+export const getVideo = (id: string) => VIDEOS.find((v) => v.id === id);
+export const getTopic = (slug: string) => TOPICS.find((t) => t.slug === slug);
+/** A topic gets its own page once it has two posts to list. */
+export const TOPIC_PAGES = TOPICS.filter((t) => POSTS.filter((p) => p.topic === t.slug).length >= 2);
+export const postsForCollege = (code: string) => POSTS.filter((p) => p.colleges.includes(code));
+export const videosForCollege = (code: string) => VIDEOS.filter((v) => v.colleges.includes(code));
+export function relatedPosts(post: Post, limit = 3): Post[] {
+  const score = (p: Post) => (p.topic === post.topic ? 2 : 0) + p.colleges.filter((c) => post.colleges.includes(c)).length * 3;
+  return POSTS.filter((p) => p.slug !== post.slug).map((p) => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.p);
+}
+
+export async function renderMdx(source: string) {
+  const { default: Content } = await evaluate(source, { ...runtime, remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] });
+  return Content;
+}
