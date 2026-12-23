@@ -1,6 +1,7 @@
 "use client";
 import { track } from "@vercel/analytics";
 import { useId, useState } from "react";
+import { ContactLink } from "./ContactLink";
 import { SITE, whatsappLink } from "@/config/site";
 import { isValidPhone, normalizePhone, type LeadResponse, type Placement } from "@/lib/leads";
 import { fmt, parseRank } from "@/lib/match";
@@ -37,13 +38,14 @@ export function AskForm({ placement, heading = "Talk it through with a counsello
     }
   }
 
-  const whatsapp = <a href={whatsappLink(message)} target="_blank" rel="noopener" onClick={() => track("whatsapp", { placement })}>WhatsApp</a>;
+  const whatsapp = <ContactLink href={whatsappLink(message)} placement={placement}>WhatsApp</ContactLink>;
+  const call = <ContactLink href={SITE.phoneHref} placement={placement}>{SITE.phoneDisplay}</ContactLink>;
   return (
     <section className="ask" id="callback" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>{state === "saved" ? "We have your number" : state === "unsaved" ? "One more step" : heading}</h2>
       <div aria-live="polite">
         {state === "saved" && <p style={{ marginTop: 10 }}>We&apos;ll call you on {normalizePhone(phone)}. If you&apos;d rather start now, message us on {whatsapp}.</p>}
-        {state === "unsaved" && <p style={{ marginTop: 10 }}>We couldn&apos;t save your number just now. Please send it to us on {whatsapp} or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.</p>}
+        {state === "unsaved" && <p style={{ marginTop: 10 }}>We couldn&apos;t save your number just now. Please send it to us on {whatsapp} or call {call}.</p>}
       </div>
       {(state === "idle" || state === "sending") && (
         <>
@@ -61,7 +63,7 @@ export function AskForm({ placement, heading = "Talk it through with a counsello
             <button className="btn" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Request a callback"}</button>
             {error && <p className="err" id={`${id}-e`} role="alert">{error}</p>}
           </form>
-          <p className="small" style={{ marginTop: 14 }}>Prefer to message? Use {whatsapp} or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>. <a href="/privacy">How we use your number</a>.</p>
+          <p className="small" style={{ marginTop: 14 }}>Prefer to message? Use {whatsapp} or call {call}. <a href="/privacy">How we use your number</a>.</p>
         </>
       )}
     </section>

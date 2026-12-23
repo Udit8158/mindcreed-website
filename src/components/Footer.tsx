@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { SITE } from "@/config/site";
+import { SITE, whatsappLink } from "@/config/site";
 import { TOOLS } from "@/config/tools";
 import { SERVICES } from "@/lib/content";
 import { BRANCH_PAGES } from "@/lib/comedk";
+import { ContactLink } from "./ContactLink";
 import { Mark } from "./Mark";
 
 export function Footer() {
@@ -13,7 +14,11 @@ export function Footer() {
           <div className="stack">
             <span className="logo"><Mark />{SITE.name}</span>
             <p className="small">{SITE.tagline}.</p>
-            <p className="small"><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></p>
+            <p className="small">
+              <ContactLink href={SITE.phoneHref} placement="footer">{SITE.phoneDisplay}</ContactLink>
+              {" · "}
+              <ContactLink href={whatsappLink("Hi MindCreed, I'd like help with engineering admission in Karnataka.")} placement="footer">WhatsApp</ContactLink>
+            </p>
           </div>
           <div>
             <h2>Services</h2>

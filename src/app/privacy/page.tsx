@@ -1,3 +1,4 @@
+import { ContactLink } from "@/components/ContactLink";
 import { Crumbs } from "@/components/ui";
 import { SITE, whatsappLink } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
@@ -22,7 +23,7 @@ export default function Page() {
           <p>We use Vercel Web Analytics to count visits and see which pages and buttons get used. It doesn&apos;t set cookies. If you type a rank into the tool, we count that rank without knowing whose it is.</p>
           <p>Video pictures are loaded from YouTube. The YouTube player itself loads only when you press play, and from then on Google&apos;s own privacy policy applies. The same goes for WhatsApp once you open a chat.</p>
           <h2>Having your details deleted</h2>
-          <p>Message us on <a href={whatsappLink("Hi MindCreed, please delete my details.")} target="_blank" rel="noopener">WhatsApp</a> or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> from the number you gave us, and ask us to delete it.</p>
+          <p>Message us on <ContactLink href={whatsappLink("Hi MindCreed, please delete my details.")} placement="privacy">WhatsApp</ContactLink> or call <ContactLink href={SITE.phoneHref} placement="privacy">{SITE.phoneDisplay}</ContactLink> from the number you gave us, and ask us to delete it.</p>
         </div>
       </div>
     </div>
