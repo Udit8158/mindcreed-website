@@ -1,0 +1,423 @@
+college_code,college_name,branch_code,branch_name,rank_2025,rank_2026,change,status
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",AE,Aeronautical Engineering,56571,,,not in 2026
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",AI,Artificial Intelligence & Machine Learning,99107,76612,-22495,both
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",AS,Aerospace Engineering,,106703,,new in 2026
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",BT,Biotechnology,82087,101605,19518,both
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",CD,Computer Science & Engineering (Data Science),103486,83249,-20237,both
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",CS,Computer Science & Engineering,109781,74634,-35147,both
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",EC,Electronics & Communication Engineering,87540,104604,17064,both
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",EE,Electrical & Electronics Engineering,,86832,,new in 2026
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",IS,Information Science & Engineering,106733,109613,2880,both
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",ME,Mechanical Engineering,,109627,,new in 2026
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",RI,Robotics & Artificial Intelligence,,105239,,new in 2026
+E003,"Dr. ACS College of Engineering Kambipura -(Mysore Road), Bengaluru",AI,Artificial Intelligence & Machine Learning,74861,102635,27774,both
+E003,"Dr. ACS College of Engineering Kambipura -(Mysore Road), Bengaluru",AS,Aerospace Engineering,90119,,,not in 2026
+E003,"Dr. ACS College of Engineering Kambipura -(Mysore Road), Bengaluru",BM,Bio Medical Engineering,,35442,,new in 2026
+E004,"Adichunchanagiri Institute Of Technology-Jyothi Nagara, Chikkamagaluru",AI,Artificial Intelligence & Machine Learning,62788,,,not in 2026
+E004,"Adichunchanagiri Institute Of Technology-Jyothi Nagara, Chikkamagaluru",CS,Computer Science & Engineering,96642,102271,5629,both
+E005,"Akash Institute of Engineering and Technology-Devanahalli, Bengaluru Rural",AD,Artificial Intelligence & Data Science,84613,85277,664,both
+E005,"Akash Institute of Engineering and Technology-Devanahalli, Bengaluru Rural",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),84459,,,not in 2026
+E005,"Akash Institute of Engineering and Technology-Devanahalli, Bengaluru Rural",CY,Computer Science & Engineering (Cyber Security),,93451,,new in 2026
+E006,"Alvas Institute of Engineering and Technology-Moodbidri, Mangaluru",CS,Computer Science & Engineering,,103899,,new in 2026
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",AI,Artificial Intelligence & Machine Learning,103040,95082,-7958,both
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",CD,Computer Science & Engineering (Data Science),,93102,,new in 2026
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),110976,91676,-19300,both
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",CS,Computer Science & Engineering,102932,95426,-7506,both
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",AI,Artificial Intelligence & Machine Learning,85194,97440,12246,both
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",CD,Computer Science & Engineering (Data Science),105457,95723,-9734,both
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",CS,Computer Science & Engineering,99556,108162,8606,both
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",EC,Electronics & Communication Engineering,110946,82139,-28807,both
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",IS,Information Science & Engineering,53093,69579,16486,both
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",QC,Quantum Computing,,86218,,new in 2026
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",AI,Artificial Intelligence & Machine Learning,43182,35965,-7217,both
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",CS,Computer Science & Engineering,36964,31908,-5056,both
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",EC,Electronics & Communication Engineering,63350,38898,-24452,both
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",EE,Electrical & Electronics Engineering,91589,60998,-30591,both
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",IS,Information Science & Engineering,45911,35743,-10168,both
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",ME,Mechanical Engineering,,96812,,new in 2026
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",AR,Automation & Robotics Engineering,106607,69572,-37035,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",BT,Biotechnology,,101370,,new in 2026
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",CA,Computer Science & Engineering (Artificial Intelligence),47299,42098,-5201,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",CS,Computer Science & Engineering,42269,39686,-2583,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",CV,Civil Engineering,111127,92282,-18845,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",EC,Electronics & Communication Engineering,68078,60465,-7613,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",EE,Electrical & Electronics Engineering,105816,109247,3431,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",ME,Mechanical Engineering,81153,103678,22525,both
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",VL,Electronics Engineering (VLSI Design & Technology),,66119,,new in 2026
+E016,"KLE Technological University Formerly known as BVBCET-Vidyanagar, Hubballi",VLS,VLSI,73602,,,not in 2026
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",AI,Artificial Intelligence & Machine Learning,22868,15939,-6929,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",CD,Computer Science & Engineering (Data Science),18272,12795,-5477,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",CS,Computer Science & Engineering,16423,11152,-5271,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",CV,Civil Engineering,99675,107618,7943,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",EC,Electronics & Communication Engineering,32635,20918,-11717,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",EE,Electrical & Electronics Engineering,54276,27660,-26616,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",EI,Electronics & Instrumentat ion Engineering,68852,31337,-37515,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",ET,Electronics & Telecommun ication Engineering,51158,24670,-26488,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),24466,15752,-8714,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",IS,Information Science & Engineering,24965,18222,-6743,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",ME,Mechanical Engineering,99493,43546,-55947,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",RI,Robotics & Artificial Intelligence,30233,20195,-10038,both
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",VL,Electronics Engineering (VLSI Design & Technology),42283,23992,-18291,both
+E020,"Bangalore Technological Institute-Chikkanayakanahalli Dinne, Bengaluru",CS,Computer Science & Engineering,53793,57150,3357,both
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",AI,Artificial Intelligence & Machine Learning,101886,,,not in 2026
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",BT,Biotechnology,,95089,,new in 2026
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",CS,Computer Science & Engineering,111716,90391,-21325,both
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",EC,Electronics & Communication Engineering,101288,,,not in 2026
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",IS,Information Science & Engineering,90931,,,not in 2026
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",AI,Artificial Intelligence & Machine Learning,74077,60518,-13559,both
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",CS,Computer Science & Engineering,103197,109594,6397,both
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",EC,Electronics & Communication Engineering,90169,,,not in 2026
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",IS,Information Science & Engineering,109052,,,not in 2026
+E026,"BLDEAs V.P. Dr.P.G.Halakatti College of Engineering and TechnologyAshram Road, Vijayapura",CS,Computer Science & Engineering,91800,68029,-23771,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",AD,Artificial Intelligence & Data Science,5885,4755,-1130,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",AI,Artificial Intelligence & Machine Learning,6686,5191,-1495,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",BT,Biotechnology,39302,23258,-16044,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",CB,Computer Science & Business Systems,6650,4988,-1662,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",CD,Computer Science & Engineering (Data Science),5610,4552,-1058,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",CH,Chemical Engineering,44795,22511,-22284,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",CS,Computer Science & Engineering,5312,4328,-984,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",CV,Civil Engineering,47626,29969,-17657,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",EC,Electronics & Communication Engineering,7904,5369,-2535,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),6143,4736,-1407,both
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",ME,Mechanical Engineering,21793,10215,-11578,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",AI,Artificial Intelligence & Machine Learning,26313,18906,-7407,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",CB,Computer Science & Business Systems,22972,18529,-4443,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",CS,Computer Science & Engineering,19984,17021,-2963,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",CV,Civil Engineering,98837,93552,-5285,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",EC,Electronics & Communication Engineering,29885,21170,-8715,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",EE,Electrical & Electronics Engineering,47837,28044,-19793,both
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",ME,Mechanical Engineering,68406,35913,-32493,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",AD,Artificial Intelligence & Data Science,36348,23672,-12676,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",AI,Artificial Intelligence & Machine Learning,34791,22004,-12787,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",CD,Computer Science & Engineering (Data Science),29052,20731,-8321,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),26892,20003,-6889,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",CS,Computer Science & Engineering,26223,19742,-6481,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",EC,Electronics & Communication Engineering,63591,31250,-32341,both
+E032,"CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru",IS,Information Science & Engineering,39306,23608,-15698,both
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",AI,Artificial Intelligence & Machine Learning,111359,63976,-47383,both
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",CD,Computer Science & Engineering (Data Science),85816,78856,-6960,both
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",CS,Computer Science & Engineering,110484,80084,-30400,both
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",EC,Electronics & Communication Engineering,88739,107164,18425,both
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),93618,98482,4864,both
+E036,"Chanakya University-Devanahalli, Bengaluru Rural",AR,Automation & Robotics Engineering,,85682,,new in 2026
+E036,"Chanakya University-Devanahalli, Bengaluru Rural",CS,Computer Science & Engineering,,81616,,new in 2026
+E036,"Chanakya University-Devanahalli, Bengaluru Rural",EC,Electronics & Communication Engineering,,77960,,new in 2026
+E036,"Chanakya University-Devanahalli, Bengaluru Rural",EES,Electronics Engineering (VLSI and Embedded System),,71484,,new in 2026
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",CD,Computer Science & Engineering (Data Science),68369,46063,-22306,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),54107,43578,-10529,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",CS,Computer Science & Engineering,58956,40008,-18948,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",CY,Computer Science & Engineering (Cyber Security),73943,48451,-25492,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",EC,Electronics & Communication Engineering,108621,59723,-48898,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),86367,51050,-35317,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",IS,Information Science & Engineering,94611,52174,-42437,both
+E039,"Dayananda Sagar Academy of Technology and ManagementKanakpura Road, Bengaluru",ME,Mechanical Engineering,91599,97961,6362,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",AE,Aeronautical Engineering,37450,26235,-11215,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",AI,Artificial Intelligence & Machine Learning,9622,7820,-1802,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",AU,Automobile Engineering,63821,47448,-16373,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",BT,Biotechnology,81432,33333,-48099,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",CD,Computer Science & Engineering (Data Science),8322,7363,-959,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",CG,Computer Science & Design,11261,,,not in 2026
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",CH,Chemical Engineering,53019,35200,-17819,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",CS,Computer Science & Engineering,7819,6824,-995,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",CV,Civil Engineering,68618,54638,-13980,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",CY,Computer Science & Engineering (Cyber Security),9105,7572,-1533,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",EC,Electronics & Communication Engineering,17651,11596,-6055,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",EE,Electrical & Electronics Engineering,36048,21936,-14112,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",ET,Electronics & Telecommun ication Engineering,30129,16998,-13131,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),10204,8104,-2100,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",IS,Information Science & Engineering,10627,,,not in 2026
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",MD,Medical Electronics Engineering,71114,,,not in 2026
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",ME,Mechanical Engineering,55934,28990,-26944,both
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",RI,Robotics & Artificial Intelligence,12335,9244,-3091,both
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),71736,70805,-931,both
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",CS,Computer Science & Engineering,78693,95024,16331,both
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",EC,Electronics & Communication Engineering,,68983,,new in 2026
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",AI,Artificial Intelligence & Machine Learning,84409,68111,-16298,both
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",CB,Computer Science & Business Systems,76077,71844,-4233,both
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",CD,Computer Science & Engineering (Data Science),110247,69804,-40443,both
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",CS,Computer Science & Engineering,82800,65381,-17419,both
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",EC,Electronics & Communication Engineering,84729,49716,-35013,both
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",ECV,Electronics and Communication Engineering (V LSI Design & Technology),70725,,,not in 2026
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",ED,Electronics and Communication Engineering (VLS I Design & Technology),,77886,,new in 2026
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",IS,Information Science & Engineering,109945,,,not in 2026
+E045,"Dr H N National College Of Engineering-Jayanagar, Bengaluru",CS,Computer Science & Engineering,,93421,,new in 2026
+E045,"Dr H N National College Of Engineering-Jayanagar, Bengaluru",EC,Electronics & Communication Engineering,,102972,,new in 2026
+E046,"East Point College of Engineering and Technology-Avalahalli, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),59837,102019,42182,both
+E046,"East Point College of Engineering and Technology-Avalahalli, Bengaluru",CS,Computer Science & Engineering,86011,108785,22774,both
+E046,"East Point College of Engineering and Technology-Avalahalli, Bengaluru",EC,Electronics & Communication Engineering,74935,89405,14470,both
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",AI,Artificial Intelligence & Machine Learning,73053,,,not in 2026
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",CS,Computer Science & Engineering,88757,105035,16278,both
+E049,"Garden City University-Old Madras Road, Bengaluru",CS,Computer Science & Engineering,63842,,,not in 2026
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",AD,Artificial Intelligence & Data Science,55758,108946,53188,both
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",AE,Aeronautical Engineering,,86744,,new in 2026
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",AI,Artificial Intelligence & Machine Learning,99801,94754,-5047,both
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),94669,93003,-1666,both
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",CS,Computer Science & Engineering,110697,80634,-30063,both
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",CV,Civil Engineering,,68158,,new in 2026
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",EC,Electronics & Communication Engineering,74350,104953,30603,both
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",IS,Information Science & Engineering,92682,107005,14323,both
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",ME,Mechanical Engineering,,56069,,new in 2026
+E051,"GM Institute of Technology-P B Road, Davangere",CS,Computer Science & Engineering,69224,,,not in 2026
+E053,"Gopalan College of Engineering And Management-Whitefield, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),65974,,,not in 2026
+E053,"Gopalan College of Engineering And Management-Whitefield, Bengaluru",CS,Computer Science & Engineering,89034,71048,-17986,both
+E055,"GSSS Institute of Engineering and Technology for Women-Metagalli, Mysuru",AD,Artificial Intelligence & Data Science,74720,79121,4401,both
+E055,"GSSS Institute of Engineering and Technology for Women-Metagalli, Mysuru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),56718,55970,-748,both
+E055,"GSSS Institute of Engineering and Technology for Women-Metagalli, Mysuru",CS,Computer Science & Engineering,54607,66764,12157,both
+E055,"GSSS Institute of Engineering and Technology for Women-Metagalli, Mysuru",EC,Electronics & Communication Engineering,102442,106452,4010,both
+E055,"GSSS Institute of Engineering and Technology for Women-Metagalli, Mysuru",IS,Information Science & Engineering,88717,,,not in 2026
+E058,"Sri Jayachamarajendra College of Engineering constituent college of JSS Science and Technology University-Manasagangothri, Mysuru",CS,Computer Science & Engineering,7156,6268,-888,both
+E059,"Jawaharlal Nehru New College of Engineering JNNCE-Swalanga Road, Shivamogga",AI,Artificial Intelligence & Machine Learning,92366,76141,-16225,both
+E059,"Jawaharlal Nehru New College of Engineering JNNCE-Swalanga Road, Shivamogga",CS,Computer Science & Engineering,46827,,,not in 2026
+E059,"Jawaharlal Nehru New College of Engineering JNNCE-Swalanga Road, Shivamogga",CV,Civil Engineering,103564,,,not in 2026
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),68949,46223,-22726,both
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",CS,Computer Science & Engineering,61469,44157,-17312,both
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",EC,Electronics & Communication Engineering,110026,47699,-62327,both
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",IS,Information Science & Engineering,107604,,,not in 2026
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",RA,Robotics & Automation,100246,,,not in 2026
+E061,JSS Science and Technology University-Mysuru,BT,Biotechnology,109696,55460,-54236,both
+E061,JSS Science and Technology University-Mysuru,CB,Computer Science & Business Systems,26967,13349,-13618,both
+E061,JSS Science and Technology University-Mysuru,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),16101,,,not in 2026
+E061,JSS Science and Technology University-Mysuru,CS,Computer Science & Engineering,15742,6789,-8953,both
+E061,JSS Science and Technology University-Mysuru,CV,Civil Engineering,81346,96512,15166,both
+E061,JSS Science and Technology University-Mysuru,IS,Information Science & Engineering,26486,11884,-14602,both
+E061,JSS Science and Technology University-Mysuru,ME,Mechanical Engineering,93758,31681,-62077,both
+E062,"Jain College of Engineering-T.S Nagar, Belagavi",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),73621,,,not in 2026
+E062,"Jain College of Engineering-T.S Nagar, Belagavi",EC,Electronics & Communication Engineering,,79578,,new in 2026
+E064,"Jain College of Engineering and Research-Udyambag, Belagavi",ME,Mechanical Engineering,,106167,,new in 2026
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and Technology-Udyambag,",CA,Computer Science & Engineering (Artificial Intelligence),101670,106372,4702,both
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and Technology-Udyambag,",CH,Chemical Engineering,67577,92142,24565,both
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and Technology-Udyambag,",CS,Computer Science & Engineering,99417,105672,6255,both
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and Technology-Udyambag,",EC,Electronics & Communication Engineering,109669,104941,-4728,both
+E066,"KLE College of Engineering and Technology-Chikodi Dist., Belagavi",CS,Computer Science & Engineering,,68340,,new in 2026
+E067,"K.S School of Engineering And Management-Off Kanakapura Road, Bengaluru",CS,Computer Science & Engineering,,82488,,new in 2026
+E068,"K.S. Institute of Technology-Kanakapura Main Road, Bengaluru",AI,Artificial Intelligence & Machine Learning,102605,,,not in 2026
+E068,"K.S. Institute of Technology-Kanakapura Main Road, Bengaluru",CS,Computer Science & Engineering,82138,99819,17681,both
+E068,"K.S. Institute of Technology-Kanakapura Main Road, Bengaluru",EC,Electronics & Communication Engineering,62181,73888,11707,both
+E068,"K.S. Institute of Technology-Kanakapura Main Road, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),,80795,,new in 2026
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",AE,Aeronautical Engineering,101565,107984,6419,both
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),43970,65822,21852,both
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",CS,Computer Science & Engineering,65197,90061,24864,both
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",CV,Civil Engineering,7406,,,not in 2026
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",EC,Electronics & Communication Engineering,79437,106293,26856,both
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",EE,Electrical & Electronics Engineering,,70658,,new in 2026
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",ME,Mechanical Engineering,,104893,,new in 2026
+E074,"KLS Vishwanathrao Deshpande Institute of Technology-Dandeli Road, Haliyal",CS,Computer Science & Engineering,110111,,,not in 2026
+E074,"KLS Vishwanathrao Deshpande Institute of Technology-Dandeli Road, Haliyal",EC,Electronics & Communication Engineering,108632,,,not in 2026
+E076,"M.S. Engineering College-Sadahalli, Bengaluru",CS,Computer Science & Engineering,,51296,,new in 2026
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",AD,Artificial Intelligence & Data Science,3422,2824,-598,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",AI,Artificial Intelligence & Machine Learning,3244,2599,-645,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",AS,Aerospace Engineering,14008,7719,-6289,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",BT,Biotechnology,38302,24798,-13504,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",CH,Chemical Engineering,42698,21120,-21578,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),2098,1817,-281,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",CS,Computer Science & Engineering,1667,1474,-193,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",CV,Civil Engineering,45472,25678,-19794,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",CY,Computer Science & Engineering (Cyber Security),2852,2376,-476,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",EC,Electronics & Communication Engineering,4567,2967,-1600,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",EE,Electrical & Electronics Engineering,8406,5958,-2448,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",EI,Electronics & Instrumentat ion Engineering,9756,6416,-3340,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",ET,Electronics & Telecommun ication Engineering,6767,5087,-1680,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",IM,Industrial Engineering & Management,46626,17377,-29249,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",IS,Information Science & Engineering,3030,2450,-580,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",MD,Medical Electronics Engineering,51999,31109,-20890,both
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",ME,Mechanical Engineering,25278,12019,-13259,both
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",CA,Computer Science & Engineering (Artificial Intelligence),101827,103735,1908,both
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",CB,Computer Science & Business Systems,109740,,,not in 2026
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",CD,Computer Science & Engineering (Data Science),106871,102734,-4137,both
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),98718,104781,6063,both
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",CS,Computer Science & Engineering,111099,97898,-13201,both
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),,103096,,new in 2026
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",IS,Information Science & Engineering,102839,,,not in 2026
+E079,"Malnad College of Engineering-Rangoli Halla, Hassan",CS,Computer Science & Engineering,82338,94203,11865,both
+E079,"Malnad College of Engineering-Rangoli Halla, Hassan",EC,Electronics & Communication Engineering,,66139,,new in 2026
+E080,"Mangalore Institute of Technology and Engineering-Moodbidri, Mangaluru",CS,Computer Science & Engineering,,45817,,new in 2026
+E082,"Maharaja Institute of Technology-Thandavapura, Mysuru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),71122,,,not in 2026
+E084,"Nagarjuna College of Engineering And Technology-Devanahalli, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),59079,,,not in 2026
+E084,"Nagarjuna College of Engineering And Technology-Devanahalli, Bengaluru",CS,Computer Science & Engineering,,79078,,new in 2026
+E085,"The National Institute of Engineering North Campus-Koorgalli, Mysuru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),25039,18316,-6723,both
+E085,"The National Institute of Engineering North Campus-Koorgalli, Mysuru",CS,Computer Science & Engineering,24347,17481,-6866,both
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",CB,Computer Science & Business Systems,52714,,,not in 2026
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",CD,Computer Science & Engineering (Data Science),71221,25930,-45291,both
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),62004,30756,-31248,both
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",CS,Computer Science & Engineering,82113,29987,-52126,both
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",CV,Civil Engineering,110449,,,not in 2026
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",EC,Electronics & Communication Engineering,82264,19841,-62423,both
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",ECV,Electronics and Communication Engineering (V LSI Design & Technology),95839,,,not in 2026
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",ED,Electronics and Communication Engineering (VLS I Design & Technology),,31243,,new in 2026
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",EE,Electrical & Electronics Engineering,66533,,,not in 2026
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",IS,Information Science & Engineering,92865,36842,-56023,both
+E089,"P.E.S.College of Engineering-PES College Road, Mandya",RI,Robotics & Artificial Intelligence,49355,33468,-15887,both
+E090,"PES Institute of Technology and Management-Kotegangoor Cost, Shivamogga",AI,Artificial Intelligence & Machine Learning,,103498,,new in 2026
+E090,"PES Institute of Technology and Management-Kotegangoor Cost, Shivamogga",CD,Computer Science & Engineering (Data Science),,95671,,new in 2026
+E090,"PES Institute of Technology and Management-Kotegangoor Cost, Shivamogga",CS,Computer Science & Engineering,84099,98710,14611,both
+E090,"PES Institute of Technology and Management-Kotegangoor Cost, Shivamogga",EC,Electronics & Communication Engineering,,106056,,new in 2026
+E095,"R V College of Engineering-Mysore Road, Bengaluru",AS,Aerospace Engineering,6429,4767,-1662,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",BT,Biotechnology,18883,14873,-4010,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",CD,Computer Science & Engineering (Data Science),890,805,-85,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",CH,Chemical Engineering,13038,9931,-3107,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),975,737,-238,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",CS,Computer Science & Engineering,692,510,-182,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",CV,Civil Engineering,20917,12737,-8180,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",CY,Computer Science & Engineering (Cyber Security),1091,852,-239,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",EC,Electronics & Communication Engineering,1399,1027,-372,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",EE,Electrical & Electronics Engineering,2424,1557,-867,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",ET,Electronics & Telecommun ication Engineering,1790,1276,-514,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",IM,Industrial Engineering & Management,17533,9011,-8522,both
+E095,"R V College of Engineering-Mysore Road, Bengaluru",ME,Mechanical Engineering,7032,5222,-1810,both
+E099,"Raja Rajeswari College of Engineering-Kumbalgodu, Bengaluru",AI,Artificial Intelligence & Machine Learning,,89029,,new in 2026
+E099,"Raja Rajeswari College of Engineering-Kumbalgodu, Bengaluru",CS,Computer Science & Engineering,86038,101307,15269,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",CB,Computer Science & Business Systems,,34983,,new in 2026
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",CD,Computer Science & Engineering (Data Science),48497,33290,-15207,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),46906,31372,-15534,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",CS,Computer Science & Engineering,42678,29577,-13101,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",CV,Civil Engineering,,99614,,new in 2026
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",CY,Computer Science & Engineering (Cyber Security),50778,34095,-16683,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",EC,Electronics & Communication Engineering,68546,36335,-32211,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",EE,Electrical & Electronics Engineering,89917,47781,-42136,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",ME,Mechanical Engineering,89591,67559,-22032,both
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",VL,Electronics Engineering (VLSI Design & Technology),,40608,,new in 2026
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",AI,Artificial Intelligence & Machine Learning,103454,66104,-37350,both
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",CD,Computer Science & Engineering (Data Science),111065,88535,-22530,both
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",CS,Computer Science & Engineering,108764,81294,-27470,both
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",EC,Electronics & Communication Engineering,49351,100246,50895,both
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",IS,Information Science & Engineering,94373,109341,14968,both
+E110,"SSETs S.G. Balekundri Institute of Technology-Shivabasva Nagar, Belagavi",CS,Computer Science & Engineering,86752,,,not in 2026
+E112,"Sahyadri College of Engineering and Management-Adyar, Mangaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),,89061,,new in 2026
+E112,"Sahyadri College of Engineering and Management-Adyar, Mangaluru",CS,Computer Science & Engineering,100034,71636,-28398,both
+E113,"Sai Vidya Institute of Technology-Rajan Kunte, Bengaluru",CS,Computer Science & Engineering,106788,99191,-7597,both
+E113,"Sai Vidya Institute of Technology-Rajan Kunte, Bengaluru",EC,Electronics & Communication Engineering,,27749,,new in 2026
+E116,"Sapthagiri NPS University-Hesarghatta Main Road, Bengaluru",CD,Computer Science & Engineering (Data Science),,106084,,new in 2026
+E116,"Sapthagiri NPS University-Hesarghatta Main Road, Bengaluru",CS,Computer Science & Engineering,83561,89835,6274,both
+E116,"Sapthagiri NPS University-Hesarghatta Main Road, Bengaluru",EC,Electronics & Communication Engineering,97031,,,not in 2026
+E116,"Sapthagiri NPS University-Hesarghatta Main Road, Bengaluru",EE,Electrical & Electronics Engineering,,103570,,new in 2026
+E117,"SDM College of Engineering and Technology, Tulu MinorityKalaghatagi, Dharwad",AI,Artificial Intelligence & Machine Learning,75645,74782,-863,both
+E117,"SDM College of Engineering and Technology, Tulu MinorityKalaghatagi, Dharwad",CS,Computer Science & Engineering,68774,70325,1551,both
+E117,"SDM College of Engineering and Technology, Tulu MinorityKalaghatagi, Dharwad",EC,Electronics & Communication Engineering,88474,108959,20485,both
+E117,"SDM College of Engineering and Technology, Tulu MinorityKalaghatagi, Dharwad",EE,Electrical & Electronics Engineering,104133,108312,4179,both
+E117,"SDM College of Engineering and Technology, Tulu MinorityKalaghatagi, Dharwad",IS,Information Science & Engineering,79990,89504,9514,both
+E117,"SDM College of Engineering and Technology, Tulu MinorityKalaghatagi, Dharwad",ME,Mechanical Engineering,,101812,,new in 2026
+E118,"SDM Institute of Technology, Tulu Minority-Ujjire, Dakshina Kannada",EC,Electronics & Communication Engineering,97963,,,not in 2026
+E124,"Shridevi Institute of Engineering and Technology-Sira Road, Tumakuru",CS,Computer Science & Engineering,,21867,,new in 2026
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",CH,Chemical Engineering,,38105,,new in 2026
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),20772,15818,-4954,both
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",CS,Computer Science & Engineering,19691,15124,-4567,both
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",EC,Electronics & Communication Engineering,35776,23816,-11960,both
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",EE,Electrical & Electronics Engineering,,24622,,new in 2026
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",IS,Information Science & Engineering,27637,18252,-9385,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",AI,Artificial Intelligence & Machine Learning,41674,31396,-10278,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",BT,Biotechnology,107254,82996,-24258,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",CD,Computer Science & Engineering (Data Science),37806,30767,-7039,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",CS,Computer Science & Engineering,36563,27973,-8590,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",CV,Civil Engineering,,92167,,new in 2026
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",EC,Electronics & Communication Engineering,74763,44012,-30751,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",EE,Electrical & Electronics Engineering,96996,92702,-4294,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",ET,Electronics & Telecommun ication Engineering,78423,64810,-13613,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),47216,34261,-12955,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",IS,Information Science & Engineering,53985,36484,-17501,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",ME,Mechanical Engineering,106568,95202,-11366,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",RI,Robotics & Artificial Intelligence,73039,48284,-24755,both
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",UE,Electronics & Computer Engineering,102189,56631,-45558,both
+E137,"Sri Venkateshwara College of Engineering-KIAL Road, Bengaluru",CA,Computer Science & Engineering (Artificial Intelligence),,48431,,new in 2026
+E137,"Sri Venkateshwara College of Engineering-KIAL Road, Bengaluru",CS,Computer Science & Engineering,35910,59629,23719,both
+E142,"The National Institute of Engineering South Campus-Mananthavady Road, Mysuru",EC,Electronics & Communication Engineering,30072,20412,-9660,both
+E142,"The National Institute of Engineering South Campus-Mananthavady Road, Mysuru",EE,Electrical & Electronics Engineering,37414,23617,-13797,both
+E142,"The National Institute of Engineering South Campus-Mananthavady Road, Mysuru",ME,Mechanical Engineering,65094,34962,-30132,both
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",AI,Artificial Intelligence & Machine Learning,75204,85505,10301,both
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",CD,Computer Science & Engineering (Data Science),,63746,,new in 2026
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",CS,Computer Science & Engineering,95627,52711,-42916,both
+E146,"Vidya Vikas Institute of Engineering and Technology-Alnahally, Mysuru",CS,Computer Science & Engineering,108452,,,not in 2026
+E147,"Vidyavardhaka College of Engineering-Gokulam, Mysuru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),80591,79695,-896,both
+E147,"Vidyavardhaka College of Engineering-Gokulam, Mysuru",CS,Computer Science & Engineering,106778,96530,-10248,both
+E147,"Vidyavardhaka College of Engineering-Gokulam, Mysuru",CV,Civil Engineering,,104965,,new in 2026
+E147,"Vidyavardhaka College of Engineering-Gokulam, Mysuru",EC,Electronics & Communication Engineering,109543,81966,-27577,both
+E147,"Vidyavardhaka College of Engineering-Gokulam, Mysuru",EE,Electrical & Electronics Engineering,86250,107749,21499,both
+E147,"Vidyavardhaka College of Engineering-Gokulam, Mysuru",ME,Mechanical Engineering,,78675,,new in 2026
+E152,"ATME College of Engineering-Bannur Road, Mysuru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),,97574,,new in 2026
+E156,"Jyothy Institute of Technology-Tathguni, Bengaluru",AI,Artificial Intelligence & Machine Learning,,51082,,new in 2026
+E156,"Jyothy Institute of Technology-Tathguni, Bengaluru",CS,Computer Science & Engineering,61663,88763,27100,both
+E161,"Cambridge Institute of Technology North Campus-Kundana, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),78588,96888,18300,both
+E161,"Cambridge Institute of Technology North Campus-Kundana, Bengaluru",CS,Computer Science & Engineering,77553,107807,30254,both
+E164,"Reva University-Yelahanka, Bengaluru",AD,Artificial Intelligence & Data Science,61900,,,not in 2026
+E164,"Reva University-Yelahanka, Bengaluru",AL,Agricultural Engineering,,107886,,new in 2026
+E164,"Reva University-Yelahanka, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),44001,,,not in 2026
+E164,"Reva University-Yelahanka, Bengaluru",CIT,Computer Science & Information Technology,71315,41961,-29354,both
+E164,"Reva University-Yelahanka, Bengaluru",CV,Civil Engineering,52607,90946,38339,both
+E164,"Reva University-Yelahanka, Bengaluru",DE,Design Engineering,,98188,,new in 2026
+E164,"Reva University-Yelahanka, Bengaluru",EC,Electronics & Communication Engineering,100240,34030,-66210,both
+E164,"Reva University-Yelahanka, Bengaluru",EE,Electrical & Electronics Engineering,,95789,,new in 2026
+E164,"Reva University-Yelahanka, Bengaluru",IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),93248,,,not in 2026
+E164,"Reva University-Yelahanka, Bengaluru",IS,Information Science & Engineering,81333,43856,-37477,both
+E164,"Reva University-Yelahanka, Bengaluru",UE,Electronics & Computer Engineering,,51384,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",AIF,Computer Science & Engineering - AI and Future Technologies,,54451,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",AS,Aerospace Engineering,75474,63318,-12156,both
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",BT,Biotechnology,104073,77730,-26343,both
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",CCC,Computer Science & Engineering - Cloud Computing,,102096,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",CO,Computer Science & Engineering (IOT),48973,74426,25453,both
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",CS,Computer Science & Engineering,110415,21141,-89274,both
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",CSB,Computer Science & Engineering (Block Chain),,68514,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",CSD,Computer Science & Technology (Devops),,97379,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",CY,Computer Science & Engineering (Cyber Security),106533,,,not in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",EC,Electronics & Communication Engineering,85976,67702,-18274,both
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",EE,Electrical & Electronics Engineering,,73351,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",FSD,Computer Science & Engineering - Full Stack Development,,97847,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",INT,Information Technology,75155,80602,5447,both
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",ME,Mechanical Engineering,,94383,,new in 2026
+E165,"Alliance College of Engineering and Design. Alliance University-Anekal, Bengaluru",SPE,Computer Science & Engineering - Software Product Engineering,,108070,,new in 2026
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",CD,Computer Science & Engineering (Data Science),53533,,,not in 2026
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),38125,,,not in 2026
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",CS,Computer Science & Engineering,32484,,,not in 2026
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",CY,Computer Science & Engineering (Cyber Security),56380,,,not in 2026
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",EC,Electronics & Communication Engineering,75265,91812,16547,both
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",ECE,Electrical & Computer Engineering,99933,81091,-18842,both
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",RI,Robotics & Artificial Intelligence,86220,108667,22447,both
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",VL,Electronics Engineering (VLSI Design & Technology),,95417,,new in 2026
+E172,"Mysore College of Engineering and Management-Chikkahalli, Mysuru",CS,Computer Science & Engineering,,20197,,new in 2026
+E173,"Presidency University-Yelahanka, Bengaluru",AS,Aerospace Engineering,,83336,,new in 2026
+E173,"Presidency University-Yelahanka, Bengaluru",CBD,Computer Science & Technology (Big Data),68743,103346,34603,both
+E173,"Presidency University-Yelahanka, Bengaluru",CD,Computer Science & Engineering (Data Science),102072,99086,-2986,both
+E173,"Presidency University-Yelahanka, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),108990,,,not in 2026
+E173,"Presidency University-Yelahanka, Bengaluru",CO,Computer Science & Engineering (IOT),107590,56802,-50788,both
+E173,"Presidency University-Yelahanka, Bengaluru",CS,Computer Science & Engineering,108926,66598,-42328,both
+E173,"Presidency University-Yelahanka, Bengaluru",CSB,Computer Science & Engineering (Block Chain),,64557,,new in 2026
+E173,"Presidency University-Yelahanka, Bengaluru",CSD,Computer Science & Technology (Devops),60930,60250,-680,both
+E173,"Presidency University-Yelahanka, Bengaluru",CV,Civil Engineering,,57859,,new in 2026
+E173,"Presidency University-Yelahanka, Bengaluru",CY,Computer Science & Engineering (Cyber Security),82366,69197,-13169,both
+E173,"Presidency University-Yelahanka, Bengaluru",EC,Electronics & Communication Engineering,,104837,,new in 2026
+E173,"Presidency University-Yelahanka, Bengaluru",IS,Information Science & Engineering,51906,95264,43358,both
+E173,"Presidency University-Yelahanka, Bengaluru",IST,Information Science & Technology,,100117,,new in 2026
+E183,"Jain Institute of Technology-Avaragere Village, Davangere",AI,Artificial Intelligence & Machine Learning,,51333,,new in 2026
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",CD,Computer Science & Engineering (Data Science),103547,80049,-23498,both
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",CE,Computer Engineering,79385,85743,6358,both
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),103021,104560,1539,both
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",CS,Computer Science & Engineering,109536,104735,-4801,both
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",EC,Electronics & Communication Engineering,69337,105467,36130,both
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",AI,Artificial Intelligence & Machine Learning,108652,84936,-23716,both
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",CS,Computer Science & Engineering,91832,,,not in 2026
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",EC,Electronics & Communication Engineering,89005,,,not in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",AD,Artificial Intelligence & Data Science,,39386,,new in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",AVE,Automotive Engineering,61634,106361,44727,both
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",CS,Computer Science & Engineering,,45972,,new in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",CV,Civil Engineering,109381,,,not in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",EC,Electronics & Communication Engineering,,39199,,new in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",EE,Electrical & Electronics Engineering,,69541,,new in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",IS,Information Science & Engineering,39103,,,not in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",ME,Mechanical Engineering,,109405,,new in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",ROB,Robotics,,73260,,new in 2026
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",VL,Electronics Engineering (VLSI Design & Technology),,69845,,new in 2026
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),24673,17161,-7512,both
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",CS,Computer Science & Engineering,21189,15439,-5750,both
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",EC,Electronics & Communication Engineering,25588,19470,-6118,both
+E207,"BGS College of Engineering and Technology-Mahalaxmipuram, Bengaluru",AD,Artificial Intelligence & Data Science,106934,101154,-5780,both
+E207,"BGS College of Engineering and Technology-Mahalaxmipuram, Bengaluru",AI,Artificial Intelligence & Machine Learning,93228,97073,3845,both
+E207,"BGS College of Engineering and Technology-Mahalaxmipuram, Bengaluru",CS,Computer Science & Engineering,90133,94441,4308,both
+E212,"Seshadripuram Institute of Technology - Kadakola Industrial Area, Mysuru",AI,Artificial Intelligence & Machine Learning,,102423,,new in 2026
+E214,"Sri Siddhartha School of Engineering-Near Kyathsandra Toll Gate, Tumkur",AI,Artificial Intelligence & Machine Learning,,43200,,new in 2026
+E214,"Sri Siddhartha School of Engineering-Near Kyathsandra Toll Gate, Tumkur",EE,Electrical & Electronics Engineering,,27223,,new in 2026
+E217,"Harsha Institute of Technology-Nelamangala Taluk, Bangalore Rural",CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),,92858,,new in 2026
+E219,"ISBR College of Engineering and Technology-Electronic City Phase 2, Bengaluru",CS,Computer Science & Engineering,,41341,,new in 2026
+E220,"Ramaiah University College of Engineering-Jigani, Bangalore",AI,Artificial Intelligence & Machine Learning,,78280,,new in 2026
+E220,"Ramaiah University College of Engineering-Jigani, Bangalore",CS,Computer Science & Engineering,,57838,,new in 2026
+E220,"Ramaiah University College of Engineering-Jigani, Bangalore",EC,Electronics & Communication Engineering,,103717,,new in 2026
+E220,"Ramaiah University College of Engineering-Jigani, Bangalore",VL,Electronics Engineering (VLSI Design & Technology),,90953,,new in 2026
+E223,"Shri Swami Nagabhushan Gurukul College of Engineering and Technology - Halasangi, Vijayapura",AI,Artificial Intelligence & Machine Learning,,75255,,new in 2026
+E223,"Shri Swami Nagabhushan Gurukul College of Engineering and Technology - Halasangi, Vijayapura",CS,Computer Science & Engineering,,25861,,new in 2026
