@@ -24,7 +24,7 @@ function List({ colleges }: { colleges: College[] }) {
           {colleges.map((c) => {
             const cse = findSeat(c.code, "CS");
             return (
-              <tr key={c.code} data-find={[c.name, c.short, placeOf(c), c.city].filter(Boolean).join("|")}>
+              <tr key={c.code} data-find={[c.name, c.short, placeOf(c)].filter(Boolean).join("|")}>
                 <th scope="row"><CollegeName college={c} /></th>
                 <td className="n">{cse ? fmt(cse.base) : "–"}{cse && cse.baseRound !== BASE_ROUND && <span className="place">Round {cse.baseRound}</span>}</td>
                 <td className="n">{c.placement ? <>{lakh(c.placement.batches[0].median)}{c.placement.year < NIRF_YEAR && "*"}</> : "–"}</td>
@@ -55,7 +55,7 @@ export default function Page() {
           <List colleges={blr.filter((c) => (c.area ?? "outskirts") === id)} />
         </section>
       ))}
-      <div data-find-extra>
+      <div data-find-after>
         <AskForm placement="college" heading="Need a shortlist, not a list?" text="Tell us your rank and what you want to study. We'll help you narrow this down to colleges worth applying to." />
       </div>
       <section id="karnataka" className="stack" style={{ paddingTop: 20 }}>
