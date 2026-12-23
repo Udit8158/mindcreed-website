@@ -45,14 +45,14 @@ export function SeatTable({ seats, lead, caption, chances, rounds }: { seats: Se
   const columns = rounds ? rounds.map((k) => ROUNDS.find((r) => r.key === k)!) : TABLE_ROUNDS;
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label={caption ?? "Closing ranks"}>
-      <table>
+      <table className="ranks">
         {caption && <caption>{caption}</caption>}
         <thead>
           <tr>
             <th scope="col">{lead === "branch" ? "Branch" : "College"}</th>
             {lead === "both" && <th scope="col">Branch</th>}
-            {columns.map((r) => <th key={r.key} scope="col" className="n">{roundLabel(r)}</th>)}
             {chances && <th scope="col">Chance</th>}
+            {columns.map((r) => <th key={r.key} scope="col" className="n">{roundLabel(r)}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -60,12 +60,12 @@ export function SeatTable({ seats, lead, caption, chances, rounds }: { seats: Se
             <tr key={`${s.college.code}-${s.branch.code}`}>
               <th scope="row">{lead === "branch" ? s.branch.name : <CollegeName college={s.college} />}</th>
               {lead === "both" && <td>{s.branch.short}</td>}
+              {chances && <td>{chances.has(s) && <ChanceMark chance={chances.get(s)!} />}</td>}
               {columns.map((r) => (
                 <td key={r.key} className={`n${r.year === YEAR && r.round === BASE_ROUND ? " base" : ""}`}>
                   {s.closings[r.key] ? fmt(s.closings[r.key]) : <span aria-label="no allotment">–</span>}
                 </td>
               ))}
-              {chances && <td>{chances.has(s) && <ChanceMark chance={chances.get(s)!} />}</td>}
             </tr>
           ))}
         </tbody>

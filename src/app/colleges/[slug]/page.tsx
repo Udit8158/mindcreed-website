@@ -63,7 +63,7 @@ export default async function Page({ params }: Props) {
       </div>
       <h2>Closing ranks by branch and round</h2>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Closing ranks by branch and round">
-        <table>
+        <table className="ranks">
           <caption>COMEDK General Merit closing ranks. {main.length > 0 && `Bold is Round ${BASE_ROUND}, ${YEAR}. `}A dash means no allotment in that round.</caption>
           <thead><tr><th scope="col">Branch</th>{rounds.map((r) => <th key={r.key} scope="col" className="n">{roundLabel(r)}</th>)}</tr></thead>
           <tbody>

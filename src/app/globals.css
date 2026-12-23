@@ -126,6 +126,9 @@ td.n:last-child, th.n:last-child { padding-right: 4px; }
 td.base { font-weight: 600; }
 .place { display: block; font-weight: 400; font-size: .87rem; color: var(--muted); }
 .up { color: var(--ok); } .down { color: var(--omr-ink); }
+/* Closing ranks: the row's name stays put while the numbers scroll. Separate borders, so they travel with the cell. */
+.ranks { border-collapse: separate; border-spacing: 0; }
+.ranks tr > th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
 
 /* ── Lists of things ─────────────────────────────────────────────────────── */
 .rows { list-style: none; border-top: 2px solid var(--ink); }
@@ -213,5 +216,7 @@ figure { margin: 0; } figcaption { margin-top: 10px; }
   .hide-s { display: none; }
   .crumbs li:last-child:nth-child(n + 3) { display: none; }
   th, td { padding-right: 10px; }
+  .ranks tr > th:first-child { border-right: 1px solid var(--line); }
+  .ranks tr > :nth-child(2) { padding-left: 8px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
