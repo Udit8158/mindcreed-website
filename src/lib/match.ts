@@ -33,3 +33,6 @@ export function parseRank(input: string): number {
   const n = Number(input.replace(/[^\d]/g, ""));
   return Number.isFinite(n) && n >= 1 && n <= 200000 ? Math.floor(n) : 0;
 }
+
+/** For the callback form and its API, where a wrong rank is saved: only digits, commas and spaces are read. */
+export const readRank = (input: string) => (/^[\d,\s]*$/.test(input) ? parseRank(input) : 0);

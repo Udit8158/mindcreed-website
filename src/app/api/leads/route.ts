@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import { readRank } from "@/lib/match";
 import { PLACEMENTS, isValidPhone, normalizePhone, type LeadResponse, type Placement } from "@/lib/leads";
 
 /**
@@ -23,11 +24,11 @@ export async function POST(req: Request) {
 
   const phone = typeof raw.phone === "string" ? raw.phone : "";
   if (!isValidPhone(phone)) return reply({ ok: false, error: "Enter a 10-digit Indian mobile number." }, 400);
-  const rankInput = Number(raw.rank);
   const lead = {
     id: randomUUID(),
     phone: normalizePhone(phone),
-    rank: Number.isFinite(rankInput) && rankInput > 0 && rankInput <= 2_000_000 ? Math.floor(rankInput) : 0,
+    // A rank we can't read is saved as none, so the request still gets through.
+    rank: typeof raw.rank === "number" || typeof raw.rank === "string" ? readRank(String(raw.rank)) : 0,
     placement: PLACEMENTS.includes(raw.placement as Placement) ? (raw.placement as Placement) : "contact",
     collegeCode: text(raw.collegeCode, 12),
     collegeName: text(raw.collegeName, 160),
