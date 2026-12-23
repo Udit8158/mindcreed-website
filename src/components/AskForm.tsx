@@ -16,7 +16,7 @@ export function AskForm({ placement, heading = "Talk it through with a counsello
   const [error, setError] = useState("");
   const rankText = typed ?? (rank ? String(rank) : "");
   const rankValue = parseRank(rankText);
-  const message = `Hi MindCreed, I'd like help with ${college ? `admission to ${college.name}` : "engineering admission in Bangalore"}.${rankValue ? ` My COMEDK rank is ${fmt(rankValue)}.` : ""}`;
+  const message = `Hi MindCreed, I'd like help with ${college ? `admission to ${college.name}` : "engineering admission in Karnataka"}.${rankValue ? ` My COMEDK rank is ${fmt(rankValue)}.` : ""}`;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

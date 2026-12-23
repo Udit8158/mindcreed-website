@@ -37,7 +37,7 @@ export const organizationLd: Json = {
   url: SITE.url,
   logo: abs("/icon.svg"),
   description: SITE.tagline,
-  areaServed: { "@type": "City", name: "Bengaluru" },
+  areaServed: { "@type": "State", name: SITE.region },
   sameAs: [SITE.youtube],
   contactPoint: { "@type": "ContactPoint", telephone: SITE.phoneDisplay, contactType: "admissions counselling", areaServed: "IN" },
 };
@@ -52,7 +52,7 @@ export const breadcrumbLd = (crumbs: Crumb[]): Json => ({
 });
 export const serviceLd = (o: { name: string; description: string; path: string }): Json => ({
   "@context": "https://schema.org", "@type": "Service", name: o.name, description: o.description,
-  url: abs(o.path), provider: { "@id": ORG_ID }, areaServed: { "@type": "City", name: "Bengaluru" },
+  url: abs(o.path), provider: { "@id": ORG_ID }, areaServed: { "@type": "State", name: SITE.region },
 });
 export const articleLd = (o: { title: string; description: string; path: string; published: string; updated: string }): Json => ({
   "@context": "https://schema.org", "@type": "BlogPosting", headline: o.title, description: o.description,

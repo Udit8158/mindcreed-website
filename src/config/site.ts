@@ -14,7 +14,7 @@ export const SITE = {
    * deployment can never compete with the real domain in Google.
    */
   indexable: Boolean(explicitUrl),
-  tagline: "Engineering admission counselling in Bangalore",
+  tagline: "Engineering admission counselling in Bangalore for colleges across Karnataka",
   city: "Bengaluru",
   region: "Karnataka",
   youtube: "https://www.youtube.com/@mindcreed23",
