@@ -11,3 +11,7 @@ next-env.d.ts
 
 # Built from data/ by `npm run data`. Edit the CSVs, not this.
 src/generated/
+
+# Official PDFs behind the data. sources/manifest.csv says where to get them.
+sources/**/*.pdf
+sources/**/*.part

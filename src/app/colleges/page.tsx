@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { AskForm } from "@/components/AskForm";
 import { CollegeName, Crumbs } from "@/components/ui";
-import { AREA_LABEL, COLLEGE_PAGES, YEAR, collegeSeats, findSeat, isBangalore, type College } from "@/lib/comedk";
-import { fmt } from "@/lib/match";
+import { AREA_LABEL, COLLEGE_PAGES, NIRF_YEAR, YEAR, collegeSeats, findSeat, isBangalore, type College } from "@/lib/comedk";
+import { fmt, lakh } from "@/lib/match";
 import { pageMeta } from "@/lib/seo";
 
 const path = "/colleges";
@@ -18,7 +18,7 @@ function List({ colleges }: { colleges: College[] }) {
   return (
     <div className="table-wrap">
       <table>
-        <thead><tr><th scope="col">College</th><th scope="col" className="n">CSE closed at</th><th scope="col" className="n">Branches</th><th scope="col" className="n hide-s">Founded</th></tr></thead>
+        <thead><tr><th scope="col">College</th><th scope="col" className="n">CSE cutoff</th><th scope="col" className="n">Median salary</th><th scope="col" className="n hide-s">Branches</th><th scope="col" className="n hide-s">Founded</th></tr></thead>
         <tbody>
           {colleges.map((c) => {
             const cse = findSeat(c.code, "CS");
@@ -26,7 +26,8 @@ function List({ colleges }: { colleges: College[] }) {
               <tr key={c.code}>
                 <th scope="row"><CollegeName college={c} /></th>
                 <td className="n">{cse ? fmt(cse.base) : "–"}</td>
-                <td className="n">{collegeSeats(c.code).length}</td>
+                <td className="n">{c.placement ? <>{lakh(c.placement.batches[0].median)}{c.placement.year < NIRF_YEAR && "*"}</> : "–"}</td>
+                <td className="n hide-s">{collegeSeats(c.code).length}</td>
                 <td className="n hide-s">{c.established ?? "–"}</td>
               </tr>
             );
@@ -57,7 +58,7 @@ export default function Page() {
         <h2>Rest of Karnataka</h2>
         <List colleges={rest} />
       </section>
-      <p className="small">Closing ranks are COMEDK General Merit. <Link href="/data-sources">How we collect them</Link>.</p>
+      <p className="small">Closing ranks are COMEDK General Merit. Median salary is what each college told NIRF, the government&apos;s ranking body, for its {NIRF_YEAR - 2}-{String(NIRF_YEAR - 1).slice(2)} graduates, all branches together. A star means one batch earlier. A dash means we haven&apos;t found the college&apos;s NIRF sheet. <Link href="/data-sources">Every sheet we used</Link>.</p>
     </div>
   );
 }
