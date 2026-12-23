@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { fmt, parseRank } from "@/lib/match";
+import { fmt, parseRank, RANK_PROMPT } from "@/lib/match";
 
 const COLS = 6;
 
@@ -25,7 +25,9 @@ export function OmrRank({ closings, year, start = 45000 }: { closings: number[];
   }
   function go(e: React.FormEvent) {
     e.preventDefault();
-    router.push(`/tools/comedk-rank-vs-college${rank ? `?rank=${rank}` : ""}`);
+    // Without a usable rank the tool would have nothing of theirs to show, so stay here.
+    if (!rank) return document.getElementById("omr-rank")?.focus();
+    router.push(`/tools/comedk-rank-vs-college?rank=${rank}`);
   }
   return (
     <form className="omr" onSubmit={go}>
@@ -42,7 +44,7 @@ export function OmrRank({ closings, year, start = 45000 }: { closings: number[];
           ))}
         </div>
         <p className="omr-out" aria-live="polite">
-          {rank ? <><strong>{fmt(open)}</strong> college and branch combinations closed at rank {fmt(rank)} or later in {year}.</> : "Type a rank or fill in the bubbles."}
+          {rank ? <><strong>{fmt(open)}</strong> college and branch combinations closed at rank {fmt(rank)} or later in {year}.</> : RANK_PROMPT}
         </p>
         <button className="btn">See the colleges</button>
       </div>
