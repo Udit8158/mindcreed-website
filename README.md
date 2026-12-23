@@ -92,6 +92,17 @@ Once a new year's Round 3 is in:
 Also add the PDF to `sources/manifest.csv` (see below), so the file behind the numbers is on
 record.
 
+## COMEDK fees
+
+`data/comedk/fees.csv` holds the fee on each college page: one row per college and course,
+matched by COMEDK's college code, with the amounts typed as printed (`-` means no other fee).
+Once a year, when COMEDK publishes its seat and fee sheet before Round 1:
+
+1. Add it to `sources/manifest.csv` as `comedk-fee` with the new year, then run `npm run sources`.
+2. Add the new year's rows from the sheet to `data/comedk/fees.csv`. The pages show the newest year.
+3. Read the sheet's footnotes. A fee that applies to one college goes in its rows' `note` column.
+   The general note under the table is written in `src/app/colleges/[slug]/page.tsx`.
+
 ## Placement figures
 
 They come from the engineering form each college fills in for NIRF and posts on its own

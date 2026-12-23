@@ -47,6 +47,36 @@ for (const [i, r] of readCsv(at("data/placements.csv")).entries()) {
 }
 for (const p of placements.values()) p.batches.sort((a, b) => b.batch.localeCompare(a.batch));
 
+// ── COMEDK fees ────────────────────────────────────────────────────────────
+// One row per college and course, printed as COMEDK prints it (3,02,000, or - for none).
+const feeSheets = new Map(readCsv(at("sources/manifest.csv")).filter((r) => r.kind === "comedk-fee").map((r) => [r.year, r.url]));
+const feeRows = readCsv(at("data/comedk/fees.csv"));
+const rupees = (v) => (/^\d{1,2}(,\d\d)*,\d{3}$/.test(v) ? Number(v.replaceAll(",", "")) : NaN);
+const feeSeen = new Set();
+for (const [i, r] of feeRows.entries()) {
+  const where = `fees.csv row ${i + 2} (${r.college_code} ${r.course_code})`;
+  if (!feeSheets.has(r.year)) bad(`${where}: sources/manifest.csv has no comedk-fee sheet for year "${r.year}"`);
+  if (!r.course_code || !r.course_name) bad(`${where}: needs a course_code and a course_name`);
+  const id = `${r.year}|${r.college_code}|${r.course_code}`;
+  if (feeSeen.has(id)) bad(`${where}: this college and course appear twice`);
+  feeSeen.add(id);
+  const tuition = rupees(r.tuition_fee), other = r.other_fee === "-" ? 0 : rupees(r.other_fee), total = rupees(r.total_fee);
+  if (!(tuition >= 10000 && tuition <= 1000000)) bad(`${where}: tuition_fee "${r.tuition_fee}" looks wrong. Type it as printed, like 3,02,000`);
+  else if (!(other >= 0 && other <= 100000)) bad(`${where}: other_fee "${r.other_fee}" looks wrong. Type it as printed, or - if there is none`);
+  else if (total !== tuition + other) bad(`${where}: total_fee "${r.total_fee}" isn't tuition_fee plus other_fee`);
+}
+// Only the newest year is shown. Courses with the same figures and note are listed together.
+const feeYear = Math.max(...feeRows.map((r) => Number(r.year)));
+const fees = new Map();
+for (const r of feeRows.filter((r) => Number(r.year) === feeYear)) {
+  if (!fees.has(r.college_code)) fees.set(r.college_code, { year: feeYear, source: feeSheets.get(r.year), groups: [] });
+  const { groups } = fees.get(r.college_code);
+  const same = groups.find((g) => g.tuition === r.tuition_fee && g.other === r.other_fee && g.total === r.total_fee && g.note === (r.note || null));
+  if (same) same.courses.push(r.course_name);
+  else groups.push({ tuition: r.tuition_fee, other: r.other_fee, total: r.total_fee, note: r.note || null, courses: [r.course_name] });
+}
+for (const f of fees.values()) f.groups.sort((a, b) => rupees(b.total) - rupees(a.total));
+
 // ── colleges ───────────────────────────────────────────────────────────────
 const collegeRows = readCsv(at("data/colleges.csv"));
 unique(collegeRows, "code", "colleges.csv");
@@ -65,12 +95,14 @@ const colleges = collegeRows.map((r) => {
     established: num(r.established_year), type: r.type || null, website: r.website || null,
     about: r.about || null,
     placement: placements.get(r.code) ?? null,
+    fee: fees.get(r.code) ?? null,
     sources: r.sources ? r.sources.split(/[;,]\s*/).filter(Boolean) : [],
     confidence: r.confidence,
   };
 });
 const collegeCodes = new Set(colleges.map((c) => c.code));
 for (const code of placements.keys()) if (!collegeCodes.has(code)) bad(`placements.csv: college "${code}" is not in colleges.csv`);
+for (const code of new Set(feeRows.map((r) => r.college_code))) if (!collegeCodes.has(code)) bad(`fees.csv: college "${code}" is not in colleges.csv`);
 
 // ── branches ───────────────────────────────────────────────────────────────
 const allBranches = readCsv(at("data/comedk/branches.csv")).map((r) => {
@@ -169,6 +201,6 @@ const out = {
 mkdirSync(at("src/generated"), { recursive: true });
 writeFileSync(at("src/generated/comedk.json"), JSON.stringify(out));
 console.log(
-  `data ok: ${colleges.length} colleges, ${branches.length} branches, ${Object.values(counts).reduce((a, b) => a + b, 0)} closing ranks across ${rounds.length} rounds, NIRF placements for ${placements.size} colleges` +
+  `data ok: ${colleges.length} colleges, ${branches.length} branches, ${Object.values(counts).reduce((a, b) => a + b, 0)} closing ranks across ${rounds.length} rounds, NIRF placements for ${placements.size} colleges, ${feeYear} fees for ${fees.size}` +
   (dropped ? ` (${dropped} older rows belong to colleges no longer listed)` : ""),
 );
