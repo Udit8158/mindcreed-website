@@ -1,70 +1,116 @@
 # MindCreed website
 
-The landing page for MindCreed, concept v1. This is its own project: the COMEDK rank vs
-college tool lives separately at
-[comedkrankvscollege](https://github.com/Udit8158/comedkrankvscollege).
+The website for MindCreed, an engineering admission consultancy in Bangalore. It has
+service pages, a blog, a video library, a page for each college and branch, and a
+free tool that turns a COMEDK rank into a list of colleges.
 
-Built 9 Oct 2026. Engineering only, data/receipts positioning,
-primary CTA = book a free counselling call, and **only numbers that can be verified today**.
+It is a separate project from
+[comedkrankvscollege](https://github.com/Udit8158/comedkrankvscollege), the standalone
+rank tool. This site has its own copy of the tool and its own data. Updating one does not
+update the other.
 
-`index.html` is self-contained: no build step, no dependencies, Google Fonts only.
-Open it directly in a browser.
+## Run it
 
-## The idea
+```bash
+npm install
+npm run dev
+```
 
-The channel's credibility is the product. 11.1k subscribers, 264 videos, and the ones
-that travel are the honest ones — RVCE student review at 47k, COMEDK round-by-round
-cutoff breakdowns at 6–7k each.
+Open http://localhost:3000. No environment variables are needed. Without a database the
+callback form tells visitors to use WhatsApp instead.
 
-So the site is built to look like the research, not like a brochure — the same house
-style as the video decks (05–10): newsprint paper, steel vs crimson signal colours,
-Bricolage Grotesque / Instrument Sans / Roboto Mono, and the
-`[OFFICIAL]` / `[REPORTED]` / `[CLAIM]` source rule made into a visible design element.
-Nobody else in this category shows their sources.
+## Change something
 
-## The signature element: the rank reader
+Almost everything is a text file or a spreadsheet. Save it, and the site picks it up.
 
-The hero is a working instrument, not a headline over a stock photo. Type a COMEDK rank,
-and it reads the real Round 4 allotment back at you — how many branches you'd have
-cleared, the most competitive ones you'd still get, and the nearest misses. It is useful
-before anyone asks for a phone number, which is the whole argument of the page.
+| I want to | Do this |
+| --- | --- |
+| Write a blog post | Add `content/blog/my-post.mdx`. Copy the top block from another post. The file name is the web address. Put `draft: true` in it to keep it hidden. |
+| Edit a service page | `content/services/*.mdx` |
+| Add a YouTube video | Add a line to `content/videos.json`. List the college codes and it also shows on those college pages. |
+| Fix a college's name, area or placement figures | `data/colleges.csv` |
+| Add new COMEDK cutoffs | See [New COMEDK results](#new-comedk-results) |
+| Change the advice for a rank | `content/rank-bands.json` |
+| Change the phone number, menu or tagline | `src/config/site.ts` |
+| Say how MindCreed is paid, or add an address | `BUSINESS` in `src/config/site.ts`. Nothing shows until it is filled in. |
+| Add a tool | Build it at `src/app/tools/<name>/page.tsx`, then add it to `src/config/tools.ts` |
+| Change colours, fonts or spacing | The tokens at the top of `src/app/globals.css` |
 
-Data embedded as `const DATA` — 367 college-and-branch rows, packed as index arrays
-(13 KB). Row shape: `[collegeIdx, branchIdx, cityIdx, rank2026, rank2025, vacantSeats]`.
-A candidate clears a branch when their rank is **≤** its closing rank.
+Before publishing a change:
 
-## Where the numbers come from
+```bash
+npm run build
+```
 
-The COMEDK figures come from the CSVs in `data/`; the channel figures were read off YouTube:
+The build checks the spreadsheets and the writing first, and stops with a readable list if
+something is wrong: a dead link, a missing source, a title that is too long, a college code
+that doesn't exist.
 
-| On the page | Source |
-|---|---|
-| 367 college-branch rows, 84 colleges, 47 branches | `data/comedk_r4_comparison.csv` |
-| 74% closed harder (201 of 270 that ran both years) | derived from the same file |
-| 16,855 seats vacant across 151 colleges | `data/vacant_2026.csv` |
-| 3,051 closing ranks on file, 2023–2026 | `data/cutoffs.csv` |
-| Per-college CSE cutoffs in the college files | same comparison CSV |
-| 11,100 subs · 264 videos · 47k top review · view counts | youtube.com/@mindcreed23, read 9 Oct 2026 |
+To check the finished site, start it with `npm start` and run this in another terminal.
+It opens every page and looks for broken links, missing descriptions and duplicate titles.
 
-After new COMEDK data, replace the CSVs and run `python3 scripts/pack.py`, then
-`python3 scripts/body.py`. See `scripts/README.md`. The seats-vacant and closing-ranks totals are
-constants near the top of `body.py`, so update those by hand.
+```bash
+npm run check:site -- http://localhost:3000
+```
 
-## Known gaps — decide before this goes live
+## Tags for posts
 
-- **Phone number.** The page currently uses the form only; pick one number to show.
-- **Form is a prototype.** Submits nothing — shows a confirmation state and says so.
-  Wire to a CRM, inbox or sheet.
-- **Testimonials.** None yet, deliberately. Add real ones with names and colleges, or leave
-  the section out.
-- **Medical.** Out of scope for v1. Needs its own site or a second track, plus the
-  medical channel link.
-- **Fees.** Not on the page — we have no published fee data yet. Would strengthen the
-  college files a lot if sourced properly.
+Posts are Markdown, plus these:
 
-## Next.js port
+| Tag | Shows |
+| --- | --- |
+| `<Video id="1lviYlNhDwA" />` | A video from `videos.json` |
+| `<Cutoffs colleges="E095,E027" branch="CS" />` | One branch at several colleges |
+| `<Cutoffs colleges="E095" />` | Every branch at one college |
+| `<Cutoffs colleges="E095" rounds="2025-4,2026-4" />` | Only those rounds |
+| `<Rank college="E095" branch="CS" round="2026-4" />` | One closing rank inside a sentence |
+| `<Note>...</Note>` | A highlighted box |
 
-Clean seams already: `DATA` → `lib/comedk.ts` or a route handler; each `<section>` → a
-component; college files and videos → content collections for the blog later. Everything
-is static apart from the rank reader, which is one client component. Keep the source
-tags — they are the differentiator and they map to a CMS field.
+Use these for closing ranks. They read from the data, so the post stays right when the
+data changes. Numbers typed by hand do not.
+
+## New COMEDK results
+
+You need `pdftotext` (`brew install poppler`) and the round's cutoff PDF from comedk.org.
+
+```bash
+npm run data:import -- --pdf round1.pdf --year 2027 --round 1 --notified 2027-07-20 --source "https://www.comedk.org/..." --dry-run
+```
+
+Look at the counts, then run it again without `--dry-run`. Add `--final` for the last round
+of the year. Every table, rank page and college page updates on the next build.
+
+Once a new year's Round 3 is in:
+
+1. Set `referenceYear` and `targetYear` in `data/comedk/settings.json`.
+2. Add any new college or branch codes. The build names the ones it doesn't know.
+3. Read through `content/rank-bands.json`, since the advice names colleges and years.
+4. Search `content/` for the old year and update the posts.
+
+## Launch checklist
+
+- [ ] Choose the domain and set `NEXT_PUBLIC_SITE_URL`. Until then every page tells search
+      engines not to list it.
+- [ ] Set `DATABASE_URL` (Neon Postgres, using the `leads` table from the COMEDK tool) and
+      `LEAD_HASH_SALT`. Send a test callback and check that it arrives.
+- [ ] Decide who gets told about a new callback request. Nothing sends an alert yet.
+- [ ] Fill in `BUSINESS` in `src/config/site.ts`.
+- [ ] Have someone at MindCreed read the direct admission page, the management quota post
+      and the privacy page.
+- [ ] Decide what happens to the standalone rank tool. Two public tools on the same subject
+      will compete in Google unless one redirects to the other.
+- [ ] Add the site to Google Search Console and submit `/sitemap.xml`.
+
+## Where things are
+
+```
+content/      blog posts, service pages, videos, rank advice
+data/         colleges and COMEDK closing ranks (CSV)
+scripts/      import, build and check scripts
+src/app/      pages
+src/components/
+src/config/   business details, menu, list of tools
+src/lib/      data loading, rank matching, search tags
+```
+
+Built with Next.js. `src/generated/` is made from `data/` on every build, so don't edit it.

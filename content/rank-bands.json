@@ -1,0 +1,83 @@
+[
+  {
+    "rank": 5000,
+    "from": 1,
+    "to": 5000,
+    "advice": [
+      "At this rank you are choosing between the most sought-after names in the city, so the real decision is branch or college. Computer science at the very top colleges closes within the first few hundred to few thousand ranks. A little further out, the same colleges still have electronics, electrical and mechanical seats.",
+      "Decide which one you would regret losing before option entry opens. If you would be unhappy in anything but CSE, put CSE at the next set of colleges above a branch you don't want at a bigger name."
+    ]
+  },
+  {
+    "rank": 10000,
+    "from": 5001,
+    "to": 10000,
+    "advice": [
+      "You are past CSE at the first three or four colleges and right in range for it at the next few. This is also where the AI, data science and cyber security versions of CSE sit just behind the plain CSE seat at the same college.",
+      "Compare the syllabus from third year and the placement list for that exact branch before you treat one of those as second best. At DSCE and BIT in 2026, the data science version closed only a few hundred ranks after plain CSE."
+    ]
+  },
+  {
+    "rank": 20000,
+    "from": 10001,
+    "to": 20000,
+    "advice": [
+      "This band changes quickly. Several well-known Bangalore colleges close CSE inside it, so a few thousand ranks either way gives you a different list.",
+      "Fill in more options than you think you need. Put the colleges that closed just before your rank at the top, because Round 3 and Round 4 can move, and follow them with four or five that closed comfortably after it."
+    ]
+  },
+  {
+    "rank": 30000,
+    "from": 20001,
+    "to": 30000,
+    "advice": [
+      "Plain CSE is still possible in Bangalore here, at a handful of colleges that close it inside this band. Electronics opens up at more established names.",
+      "It is a good point to visit. Two colleges with the same closing rank can feel completely different on a working day, and the commute from where you live will decide how much of the campus you actually use."
+    ]
+  },
+  {
+    "rank": 35000,
+    "from": 30001,
+    "to": 40000,
+    "advice": [
+      "You have a real choice in this band between a computer science branch at a newer or smaller college and electronics or a core branch at an older one.",
+      "Ask each college for branch-wise placement numbers, not one figure for the whole college. A high average carried by CSE tells you nothing about the branch you are being offered."
+    ]
+  },
+  {
+    "rank": 45000,
+    "from": 40001,
+    "to": 50000,
+    "advice": [
+      "There are still plenty of CSE and CSE-related seats in Bangalore around this rank, spread over a wide range of colleges. The names matter less now than what each college is like in your branch.",
+      "This is also where families start hearing about management quota. Check what your rank already gets you through COMEDK first. If a seat you would be happy with is in the list below, you may not need to pay more for a different one."
+    ]
+  },
+  {
+    "rank": 60000,
+    "from": 50001,
+    "to": 65000,
+    "advice": [
+      "Many colleges open up in this band, and quality varies more than the closing ranks suggest. Autonomous status, how long the branch has been running and how many students were placed last year are better guides than rank order.",
+      "Keep your KCET result in the picture if you are eligible. The same college can be cheaper through KCET, and you may be better placed in one exam than the other."
+    ]
+  },
+  {
+    "rank": 75000,
+    "from": 65001,
+    "to": 85000,
+    "advice": [
+      "Seats are available here, including computer science, but this is the band where it pays to be strict. Rule out colleges you would not attend even if they were the only offer.",
+      "Look at the later rounds. Some branches here closed much further out in Round 4 than in Round 3, and others had no allotment in Round 4 at all. Waiting is a risk, not a strategy, unless you have a seat in hand."
+    ]
+  },
+  {
+    "rank": 100000,
+    "from": 85001,
+    "to": 200000,
+    "advice": [
+      "A rank near one lakh still gets offers through COMEDK. The question is whether the offer is worth four years and the fee.",
+      "Compare it honestly with your other routes: KCET, a direct seat in a branch you want, a private university's own test, or a strong BSc or BCA. We would rather you hear that from someone before you pay an admission fee than after."
+    ]
+  }
+]

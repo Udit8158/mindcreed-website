@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "comedk",
+    "name": "COMEDK and cutoffs",
+    "description": "How COMEDK rounds work, what the cutoffs say and how to use your rank."
+  },
+  {
+    "slug": "college-reviews",
+    "name": "College reviews",
+    "description": "What Bangalore engineering colleges are like, from students who study there."
+  },
+  {
+    "slug": "comparisons",
+    "name": "College comparisons",
+    "description": "Two or more colleges side by side, on cutoffs, placements and daily life."
+  },
+  {
+    "slug": "direct-admission",
+    "name": "Direct admission",
+    "description": "Management quota explained: how it works, what to check and what to avoid."
+  },
+  {
+    "slug": "exams",
+    "name": "Entrance exams",
+    "description": "The engineering entrance exams worth knowing about besides JEE."
+  }
+]
