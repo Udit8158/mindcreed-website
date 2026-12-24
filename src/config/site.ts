@@ -29,7 +29,7 @@ export const SITE = {
  * pages. "How are you paid?" is the question parents most want answered.
  */
 export const BUSINESS: { experience: string | null; howWeArePaid: string | null; collegeTies: string | null; address: string | null; hours: string | null } = {
-  /** Given by MindCreed in December 2026. Shown on the home page. */
+  /** Given by MindCreed in December 2026. Shown on the home and About pages. */
   experience: "10+ years",
   howWeArePaid: null,
   collegeTies: null,

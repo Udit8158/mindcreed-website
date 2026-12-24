@@ -68,6 +68,8 @@ export const INTERVIEWED = [...new Set(PODCASTS.map((v) => v.at!))].map((name) =
   const own = PODCASTS.filter((v) => v.at === name).sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
   return { name, video: own[0].id, views: own.reduce((sum, v) => sum + (v.views ?? 0), 0) };
 }).sort((a, b) => b.views - a.views);
+/** Whole hours of student interviews, for "more than N hours". */
+export const INTERVIEW_HOURS = Math.floor(PODCASTS.reduce((sum, v) => sum + (v.durationSeconds ?? 0), 0) / 3600);
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const getVideo = (id: string) => VIDEOS.find((v) => v.id === id);
