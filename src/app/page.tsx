@@ -6,7 +6,7 @@ import { PostList } from "@/components/PostList";
 import { ServiceList } from "@/components/ServiceList";
 import { SeatTable, FaqList } from "@/components/ui";
 import { VideoGrid } from "@/components/VideoGrid";
-import { SITE } from "@/config/site";
+import { BUSINESS, SITE } from "@/config/site";
 import { BANDS, COLLEGE_PAGES, SEATS, YEAR, branchSeats, isBangalore } from "@/lib/comedk";
 import { PODCASTS, POSTS } from "@/lib/content";
 import { fmt } from "@/lib/match";
@@ -20,6 +20,7 @@ export const metadata = pageMeta({
 
 const faq = [
   { q: "What does MindCreed do?", a: "We help students and parents with engineering admission in Karnataka: reading your rank, choosing colleges and branches, planning your options for COMEDK or KCET, and applying directly to private colleges through management quota." },
+  ...(BUSINESS.howWeArePaid ? [{ q: "Is the call free, and what do you charge?", a: BUSINESS.howWeArePaid }] : []),
   { q: "Can you guarantee me a seat?", a: "No, and be careful with anyone who says they can. COMEDK and KEA allot counselling seats by rank, and the college decides on its own management seats. You apply to the college yourself, and we help you prepare." },
   { q: "I have a low COMEDK rank. Is it worth calling?", a: "Yes. Check the rank tool first, because more colleges are open at higher ranks than most people expect. If nothing there suits you, we can talk about KCET, later rounds and direct admission." },
   { q: "Do you only work with Bangalore colleges?", a: "No. We work with private engineering colleges across Karnataka, not only in and around Bangalore. The rank tool and cutoff tables cover COMEDK colleges across the state too." },

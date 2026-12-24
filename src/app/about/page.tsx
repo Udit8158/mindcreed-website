@@ -28,7 +28,7 @@ export default function Page() {
             <li>Hide a result behind a phone number. The rank tool and the cutoff tables are open to everyone.</li>
             <li>Quote a placement or fee figure without saying where it came from.</li>
           </ul>
-          {(BUSINESS.howWeArePaid || BUSINESS.collegeTies) && <h2>How we are paid</h2>}
+          {(BUSINESS.howWeArePaid || BUSINESS.collegeTies) && <h2>What we charge</h2>}
           {BUSINESS.howWeArePaid && <p>{BUSINESS.howWeArePaid}</p>}
           {BUSINESS.collegeTies && <p>{BUSINESS.collegeTies}</p>}
         </div>
