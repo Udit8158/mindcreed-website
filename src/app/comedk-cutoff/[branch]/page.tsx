@@ -14,9 +14,11 @@ export async function generateMetadata({ params }: Props) {
   const b = getBranchPage((await params).branch);
   if (!b) return {};
   const seats = branchSeats(b.code), hardest = inBaseRound(seats)[0] ?? seats[0];
+  const lead = `COMEDK ${YEAR} ${b.short} cutoff at ${seats.length} colleges, from ${fmt(hardest.base)} at ${hardest.college.short ?? hardest.college.name}.`;
+  const split = new Set(seats.map((s) => isBangalore(s.college))).size === 2;
   return pageMeta({
     title: fit(65, `COMEDK ${b.short} Cutoff ${YEAR}: All Rounds, ${seats.length} Colleges`, `COMEDK ${b.short} Cutoff ${YEAR}: All Rounds`),
-    description: `${b.short} closing ranks in COMEDK ${YEAR} at ${seats.length} colleges, from ${fmt(hardest.base)} at ${hardest.college.short ?? hardest.college.name}. Rounds 1, 3 and 4, plus ${YEAR - 1}.`,
+    description: fit(165, `${lead} Rounds 1, 3 and 4 beside ${YEAR - 1}'s final round${split ? ", for Bangalore and the rest of Karnataka" : ""}.`, `${lead} Rounds 1, 3 and 4 beside ${YEAR - 1}'s final round.`),
     path: `/comedk-cutoff/${b.slug}`,
   });
 }
