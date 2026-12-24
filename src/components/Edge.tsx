@@ -12,7 +12,7 @@ export function Edge() {
     <section className="section wash" aria-labelledby="edge-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="edge-h">Where we have an edge</h2>
+          <h2 id="edge-h">Why ask MindCreed?</h2>
           <p>Anyone can read you a cutoff. We&apos;ve also asked students what it&apos;s like once you&apos;re in.</p>
         </div>
         <div className="split">
@@ -35,7 +35,6 @@ export function Edge() {
             </ul>
           </div>
         </div>
-        <div className="actions"><a href="#callback" className="btn">Ask us about a college</a></div>
       </div>
     </section>
   );

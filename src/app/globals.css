@@ -118,6 +118,7 @@ button, input, select { font: inherit; color: inherit; }
 .omr-b[data-on="1"] { background: var(--pen); border-color: var(--pen); color: var(--pen); }
 .omr-out { margin-top: 16px; min-height: 3.2em; }
 .omr .btn { width: 100%; justify-content: center; margin-top: 12px; }
+.omr-free { margin-top: 10px; text-align: center; }
 
 /* ── Tables ──────────────────────────────────────────────────────────────── */
 .table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); -webkit-overflow-scrolling: touch; }

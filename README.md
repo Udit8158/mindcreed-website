@@ -27,7 +27,7 @@ Almost everything is a text file or a spreadsheet. Save it, and the site picks i
 | --- | --- |
 | Write a blog post | Add `content/blog/my-post.mdx`. Copy the top block from another post. The file name is the web address. Put `draft: true` in it to keep it hidden. |
 | Edit a service page | `content/services/*.mdx` |
-| Add a YouTube video | Add a line to `content/videos.json`. List the college codes and it also shows on those college pages. Use `"format": "podcast"` only for a conversation with a student: those are the videos shown as "Hear it from students". A podcast also needs `"at"`, the short name of the student's college, which the home page lists under "Where we have an edge". Add `"featured": true` to a podcast to put it on the home page. |
+| Add a YouTube video | Add a line to `content/videos.json`. List the college codes and it also shows on those college pages. Use `"format": "podcast"` only for a conversation with a student: those are the videos shown as "Hear it from students". A podcast also needs `"at"`, the short name of the student's college, which the home page lists under "Why ask MindCreed?". Add `"featured": true` to a podcast to put it on the home page. |
 | Fix a college's name or area | `data/colleges.csv` |
 | Add or update a college's placement figures | See [Placement figures](#placement-figures) |
 | Add new COMEDK cutoffs | See [New COMEDK results](#new-comedk-results) |
