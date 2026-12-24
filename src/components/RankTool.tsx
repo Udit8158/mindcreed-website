@@ -103,7 +103,7 @@ export function RankTool({ data, families, start = 45000 }: { data: ToolData; fa
           {!rank ? RANK_PROMPT
             : rows.length ? <><strong>{fmt(rows.length)} options at {fmt(colleges)} {colleges === 1 ? "college" : "colleges"}</strong> for rank {fmt(rank)}: {split}. Hardest to get first.</>
             : <>Nothing here closed near {fmt(rank)} in {data.year}. {family !== "all" || area !== "all" ? "Try all branches or a wider area." : "Management quota, KCET and colleges outside COMEDK are still worth a look."}{" "}
-              See <Link href="/services/direct-admission-bangalore">direct admission in Bangalore</Link> or <Link href="/services/kcet-counselling">KCET counselling</Link>, or <a href="#callback">ask for a callback</a>.</>}
+              See <Link href="/services/direct-admission-bangalore">direct admission in Bangalore</Link> or <Link href="/services/kcet-counselling">KCET counselling</Link>, or <a href="#callback">ask us to call you</a>.</>}
         </p>
         {rows.length > 0 && (
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Your options">

@@ -33,6 +33,7 @@ Almost everything is a text file or a spreadsheet. Save it, and the site picks i
 | Add new COMEDK cutoffs | See [New COMEDK results](#new-comedk-results) |
 | Change the advice for a rank | `content/rank-bands.json` |
 | Change the phone number, menu or tagline | `src/config/site.ts` |
+| Change the heading above the callback form | `ask` in `content/services/*.mdx` for a service page, `ask` in `content/topics.json` for blog posts |
 | Say how MindCreed is paid, add an address, or change the years of experience | `BUSINESS` in `src/config/site.ts`. Nothing shows until it is filled in. |
 | Add a tool | Build it at `src/app/tools/<name>/page.tsx`, then add it to `src/config/tools.ts` |
 | Change colours, fonts or spacing | The tokens at the top of `src/app/globals.css` |

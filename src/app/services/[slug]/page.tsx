@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
           <div><h2>Check first</h2><ol><li><Link href="/tools/comedk-rank-vs-college">COMEDK rank vs college</Link></li><li><Link href="/colleges">Colleges in Bangalore</Link></li></ol></div>
         </aside>
       </div>
-      <div style={{ paddingTop: 24 }}><AskForm placement="service" /></div>
+      <div style={{ paddingTop: 24 }}><AskForm placement="service" heading={s.ask.heading} text={s.ask.text} /></div>
       <FaqList items={s.faq} />
       {posts.length > 0 && <section className="stack" style={{ paddingTop: 20 }}><h2>Worth reading first</h2><PostList posts={posts} level={3} /></section>}
     </div>

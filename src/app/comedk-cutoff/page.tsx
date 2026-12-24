@@ -40,7 +40,7 @@ export default function Page() {
         </table>
       </div>
       <p className="small">General Merit closing ranks. Hardest to get is by Round {BASE_ROUND}. <Link href="/data-sources">Where these come from</Link>. Know your rank already? <Link href="/tools/comedk-rank-vs-college">Check it against every college at once</Link>.</p>
-      <AskForm placement="results" />
+      <AskForm placement="results" heading="Want help reading these cutoffs?" />
     </div>
   );
 }

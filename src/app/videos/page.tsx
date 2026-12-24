@@ -31,7 +31,7 @@ export default function Page() {
           <VideoGrid videos={[...g.videos].sort((a, b) => local(b) - local(a))} />
         </section>
       ))}
-      <AskForm placement="home" />
+      <AskForm placement="home" heading="Seen a college you like?" text="Leave your number and we'll call to talk it through: the cutoff, the fee and whether it suits you. Add your rank if you have one." />
     </div>
   );
 }

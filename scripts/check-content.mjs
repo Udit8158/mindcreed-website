@@ -13,7 +13,7 @@ const json = (p) => JSON.parse(read(p));
 const problems = [], notes = [];
 const data = json("src/generated/comedk.json");
 const colleges = new Set(data.colleges.map((c) => c.code));
-const topics = new Set(json("content/topics.json").map((t) => t.slug));
+const topicList = json("content/topics.json"), topics = new Set(topicList.map((t) => t.slug));
 const videos = json("content/videos.json");
 const videoIds = new Set(videos.map((v) => v.id));
 
@@ -25,6 +25,7 @@ for (const v of videos) {
   if ((v.format === "podcast") !== Boolean(v.at)) problems.push(`videos.json ${v.id}: "at" is the college the student is from, so every podcast needs it and nothing else has it`);
   for (const c of v.colleges) if (!colleges.has(c)) problems.push(`videos.json ${v.id}: unknown college ${c}`);
 }
+for (const t of topicList) if (!t.ask) problems.push(`topics.json: "${t.slug}" needs "ask", the heading above the callback form`);
 let last = 0;
 for (const b of json("content/rank-bands.json")) {
   if (b.from !== last + 1 || b.rank < b.from || b.rank > b.to) problems.push(`rank-bands.json: band ${b.rank} leaves a gap, overlaps, or doesn't contain its own rank`);
@@ -57,6 +58,7 @@ for (const p of [...posts, ...services]) {
   const len = String(d.description ?? "").length;
   if (len < 90 || len > 165) problems.push(`${p.file}: description is ${len} characters, aim for 90 to 165`);
   unique("seoTitle", d.seoTitle, p.file); unique("primaryQuery", d.primaryQuery, p.file);
+  if (!blog && !(d.ask?.heading && d.ask?.text)) problems.push(`${p.file}: ask needs a heading and text, they go above the callback form`);
   if (blog && !topics.has(d.topic)) problems.push(`${p.file}: topic "${d.topic}" is not in topics.json`);
   if (d.videos?.[0] && p.content.includes(`<Video id="${d.videos[0]}"`)) problems.push(`${p.file}: video ${d.videos[0]} is shown at the top already, don't add it again lower down`);
   if (blog && !(d.sources ?? []).length) problems.push(`${p.file}: list at least one source`);

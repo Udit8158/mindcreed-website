@@ -67,10 +67,10 @@ export function AskForm({ placement, heading = "Talk it through with a counsello
               {rankError && <p className="err" id={`${id}-re`} role="alert">{rankError}</p>}
             </div>
             <div className="trap" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-            <button className="btn" style={rankError ? { marginTop: "clamp(0px, (100vw - 619px) * 99, 36px)" } : undefined} disabled={state === "sending"}>{state === "sending" ? "Sending" : "Request a callback"}</button>
+            <button className="btn" style={rankError ? { marginTop: "clamp(0px, (100vw - 619px) * 99, 36px)" } : undefined} disabled={state === "sending"}>{state === "sending" ? "Sending" : "Get a callback"}</button>
             {error && <p className="err" id={`${id}-e`} role="alert">{error}</p>}
           </form>
-          <p className="small" style={{ marginTop: 14 }}>Prefer to message? Use {whatsapp} or call {call}. <a href="/privacy">How we use your number</a>.</p>
+          <p className="small" style={{ marginTop: 14 }}>We&apos;ll use your number to call or message you about your admission, as our <a href="/privacy">privacy page</a> explains. Prefer to message? Use {whatsapp} or call {call}.</p>
         </>
       )}
     </section>

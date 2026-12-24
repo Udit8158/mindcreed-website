@@ -22,7 +22,7 @@ export default async function Page({ params }: Props) {
       <Crumbs items={[{ name: "Blog", path: "/blog" }, { name: t.name, path: `/blog/topic/${t.slug}` }]} />
       <div className="section-head"><h1>{t.name}</h1><p className="lead">{t.description}</p></div>
       <PostList posts={POSTS.filter((p) => p.topic === t.slug)} />
-      <AskForm placement="blog" />
+      <AskForm placement="blog" heading={t.ask} />
     </div>
   );
 }
