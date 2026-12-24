@@ -12,7 +12,7 @@ import videoList from "../../content/videos.json";
 const CONTENT = join(process.cwd(), "content");
 export type Faq = { q: string; a: string };
 export type SourceLink = { label: string; url?: string };
-export type Topic = { slug: string; name: string; description: string };
+export type Topic = (typeof topics)[number];
 export const TOPICS = topics as Topic[];
 
 export type Post = {
@@ -22,6 +22,8 @@ export type Post = {
 };
 export type Service = {
   slug: string; title: string; name: string; seoTitle: string; description: string; summary: string;
+  /** Heading and text above the callback form. */
+  ask: { heading: string; text: string };
   order: number; faq: Faq[]; related: string[]; topic: string; body: string;
 };
 export type Video = {
@@ -51,7 +53,7 @@ export const POSTS: Post[] = load("blog").filter((p) => !p.data.draft).map(({ sl
 
 export const SERVICES: Service[] = load("services").map(({ slug, data, body }) => ({
   slug, title: data.title, name: data.name, seoTitle: data.seoTitle, description: data.description, summary: data.summary,
-  order: data.order, faq: data.faq ?? [], related: data.related ?? [], topic: data.topic, body,
+  ask: data.ask, order: data.order, faq: data.faq ?? [], related: data.related ?? [], topic: data.topic, body,
 })).sort((a, b) => a.order - b.order);
 
 export const VIDEOS = videoList as Video[];

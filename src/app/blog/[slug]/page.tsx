@@ -48,7 +48,7 @@ export default async function Page({ params }: Props) {
           {colleges.length > 0 && <div><h2>Cutoffs</h2><ol>{colleges.map((c) => <li key={c!.code}><Link href={collegeHref(c!)!}>{c!.short ?? c!.name}</Link></li>)}</ol></div>}
         </aside>
       </div>
-      <div className="section"><AskForm placement="blog" /></div>
+      <div className="section"><AskForm placement="blog" heading={topic.ask} /></div>
       {relatedPosts(p).length > 0 && <section className="stack"><h2>Read next</h2><PostList posts={relatedPosts(p)} level={3} /></section>}
     </div>
   );
