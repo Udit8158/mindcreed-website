@@ -1,7 +1,5 @@
 import { BUSINESS } from "@/config/site";
-import { INTERVIEWED, PODCASTS } from "@/lib/content";
-
-const hours = Math.floor(PODCASTS.reduce((sum, v) => sum + (v.durationSeconds ?? 0), 0) / 3600);
+import { INTERVIEWED, INTERVIEW_HOURS } from "@/lib/content";
 
 /**
  * Why a family should talk to us. The college names, the count and the hours come from
@@ -23,7 +21,7 @@ export function Edge() {
             </div>}
             <div>
               <dt>{INTERVIEWED.length} colleges</dt>
-              <dd>We&apos;ve sat down with students from each of them, for more than {hours} hours on camera. We ask how placements went in their branch, and what the attendance, hostel and fees are really like.</dd>
+              <dd>We&apos;ve sat down with students from each of them, for more than {INTERVIEW_HOURS} hours on camera. We ask how placements went in their branch, and what the attendance, hostel and fees are really like.</dd>
             </div>
           </dl>
           <div>
