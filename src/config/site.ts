@@ -31,7 +31,8 @@ export const SITE = {
 export const BUSINESS: { experience: string | null; howWeArePaid: string | null; collegeTies: string | null; address: string | null; hours: string | null } = {
   /** Given by MindCreed in December 2026. Shown on the home and About pages. */
   experience: "10+ years",
-  howWeArePaid: null,
+  /** Given by MindCreed in December 2026. On the About page and in the home page questions. AskForm also says the call is free. */
+  howWeArePaid: "The phone call is free. If you decide to go ahead with us, we meet in person and talk about our fee then. We usually charge it after the admission is done. The college's own fees are separate, and you pay those directly to the college.",
   collegeTies: null,
   address: null,
   hours: null,

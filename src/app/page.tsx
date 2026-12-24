@@ -20,6 +20,7 @@ export const metadata = pageMeta({
 
 const faq = [
   { q: "What does MindCreed do?", a: "We help students and parents with engineering admission in Karnataka: reading your rank, choosing colleges and branches, planning your options for COMEDK or KCET, and applying directly to private colleges through management quota." },
+  ...(BUSINESS.howWeArePaid ? [{ q: "Is the call free, and what do you charge?", a: BUSINESS.howWeArePaid }] : []),
   { q: "Can you guarantee me a seat?", a: "No, and be careful with anyone who says they can. COMEDK and KEA allot counselling seats by rank, and the college decides on its own management seats. You apply to the college yourself, and we help you prepare." },
   { q: "I don't have a rank yet. Is it too early to call?", a: `No. Before the exam is a good time to work out which exams to write, what rank the colleges you like would need, and what your family can spend. You can also type the rank you're aiming for into the rank tool and see what it reached in ${YEAR}.` },
   { q: "I have a low COMEDK rank. Is it worth calling?", a: "Yes. Check the rank tool first, because more colleges are open at higher ranks than most people expect. If nothing there suits you, we can talk about KCET, later rounds and direct admission." },

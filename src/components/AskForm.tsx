@@ -54,7 +54,7 @@ export function AskForm({ placement, heading = "Talk it through with a counsello
       </div>
       {(state === "idle" || state === "sending") && (
         <>
-          <p style={{ marginTop: 10 }}>{text}</p>
+          <p style={{ marginTop: 10 }}>{text} The call is free.</p>
           {/* The rank message makes its column taller. Lining up from the top keeps the two boxes level, and the margin keeps the button beside them from 620px up. */}
           <form onSubmit={submit} noValidate style={rankError ? { alignItems: "start" } : undefined}>
             <div className="fld">
