@@ -46,6 +46,7 @@ export default async function Page({ params }: Props) {
           By rank 50,000 that rises to {under(50000)}.
           {both.length >= 5 && ` Between ${YEAR - 1} and ${YEAR}, Round ${BASE_ROUND} got harder at ${harder} of the ${both.length} colleges with a Round ${BASE_ROUND} rank in both years, so an older list can mislead you.`}
         </p>
+        <p>A closing rank is the rank of the last student who got that seat in that round. The smaller the number, the harder it was to get.</p>
         <p className="small">The figure in bold is Round {BASE_ROUND}, the round we compare your rank with. A dash means COMEDK made no allotment in that round.</p>
       </div>
       {blr.length > 0 && <><h2>{b.short} cutoffs in Bangalore colleges</h2><SeatTable seats={blr} lead="college" caption={`${b.name}, General Merit closing ranks, Bangalore`} /></>}

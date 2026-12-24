@@ -63,6 +63,7 @@ export default async function Page({ params }: Props) {
         </p>
       </div>
       <h2>Closing ranks by branch and round</h2>
+      <p className="read">A closing rank is the rank of the last student who got that seat in that round. The smaller the number, the harder it was to get.</p>
       <div className="table-wrap" tabIndex={0} role="region" aria-label="Closing ranks by branch and round">
         <table className="ranks">
           <caption>COMEDK General Merit closing ranks. {main.length > 0 && `Bold is Round ${BASE_ROUND}, ${YEAR}. `}A dash means no allotment in that round.</caption>
