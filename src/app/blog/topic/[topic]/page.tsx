@@ -11,7 +11,7 @@ export const generateStaticParams = () => TOPIC_PAGES.map((t) => ({ topic: t.slu
 export async function generateMetadata({ params }: Props) {
   const slug = (await params).topic;
   const t = TOPIC_PAGES.find((x) => x.slug === slug);
-  return t ? pageMeta({ title: `${t.name}: Guides from MindCreed`, description: `${t.description} Guides based on official data and our own videos.`, path: `/blog/topic/${t.slug}` }) : {};
+  return t ? pageMeta({ title: `${t.heading} | MindCreed`, description: `${t.description} Guides based on official data and our own videos.`, path: `/blog/topic/${t.slug}` }) : {};
 }
 export default async function Page({ params }: Props) {
   const slug = (await params).topic;
@@ -20,7 +20,7 @@ export default async function Page({ params }: Props) {
   return (
     <div className="wrap section first stack">
       <Crumbs items={[{ name: "Blog", path: "/blog" }, { name: t.name, path: `/blog/topic/${t.slug}` }]} />
-      <div className="section-head"><h1>{t.name}</h1><p className="lead">{t.description}</p></div>
+      <div className="section-head"><h1>{t.heading}</h1><p className="lead">{t.description}</p></div>
       <PostList posts={POSTS.filter((p) => p.topic === t.slug)} />
       <AskForm placement="blog" />
     </div>

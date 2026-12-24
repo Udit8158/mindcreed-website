@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <div className="wrap section first stack">
       <Crumbs items={[{ name: "Contact", path: "/contact" }]} />
-      <div className="section-head"><h1>Talk to us</h1><p className="lead">Tell us your number and we&apos;ll call you. A rank helps but you don&apos;t need one, and parents are welcome to be on the call.</p></div>
+      <div className="section-head"><h1>Talk to an admission counsellor</h1><p className="lead">Tell us your number and we&apos;ll call you. A rank helps but you don&apos;t need one, and parents are welcome to be on the call.</p></div>
       <AskForm placement="contact" heading="Get a callback" text="We'll ask about your rank or marks, the branches you're considering and your budget." />
       <div className="split" style={{ paddingTop: 28 }}>
         <section className="stack">

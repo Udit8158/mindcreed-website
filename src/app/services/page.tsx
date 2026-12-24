@@ -4,8 +4,8 @@ import { Crumbs } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Engineering Admission Services in Bangalore | MindCreed",
-  description: "Help with direct admission, COMEDK counselling and KCET option entry for engineering colleges across Karnataka. See what each service covers and what it can't do.",
+  title: "Direct Admission, COMEDK and KCET Help | MindCreed",
+  description: "How we help with direct admission, COMEDK counselling and KCET options at private engineering colleges across Karnataka, and how to tell which one you need.",
   path: "/services",
 });
 export default function Page() {

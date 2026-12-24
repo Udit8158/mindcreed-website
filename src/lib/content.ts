@@ -12,7 +12,7 @@ import videoList from "../../content/videos.json";
 const CONTENT = join(process.cwd(), "content");
 export type Faq = { q: string; a: string };
 export type SourceLink = { label: string; url?: string };
-export type Topic = { slug: string; name: string; description: string };
+export type Topic = (typeof topics)[number];
 export const TOPICS = topics as Topic[];
 
 export type Post = {

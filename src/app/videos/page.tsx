@@ -6,7 +6,7 @@ import { PODCASTS, VIDEOS } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "College Review Videos: Bangalore Engineering Students Talk",
+  title: "Engineering College Reviews by Students, on Video | MindCreed",
   description: "Student interviews, college comparisons and COMEDK explainers from the MindCreed YouTube channel. RVCE, BMSCE, MSRIT, PES, DSCE, BMSIT, CMRIT and more.",
   path: "/videos",
 });

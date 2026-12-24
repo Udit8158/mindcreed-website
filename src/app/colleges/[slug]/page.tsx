@@ -26,11 +26,12 @@ export async function generateMetadata({ params }: Props) {
   const seats = collegeSeats(c.code);
   const label = c.short ?? c.name;
   const cse = seats.find((s) => s.branch.code === "CS");
+  const ranks = `COMEDK ${YEAR} closing ranks for ${seats.length} branches${cse ? `, with CSE at ${closedAt(cse)}` : ""}`;
+  const extra = [c.fee && "yearly fee", c.placement && "median salary"].filter(Boolean).join(" and ");
+  const also = extra ? ` Plus its ${extra}.` : "";
   return pageMeta({
     title: fit(65, `${label} COMEDK Cutoff ${YEAR}: Closing Ranks by Branch`, `${label} COMEDK Cutoff ${YEAR}: All Branches`, `${label} COMEDK Cutoff ${YEAR}`, `${label} COMEDK Cutoff`, `${label.replace(" and ", " & ")} Cutoff`),
-    description: fit(165,
-      `${c.name}, ${placeOf(c)}: COMEDK ${YEAR} closing ranks for ${seats.length} branches${cse ? `, with CSE at ${closedAt(cse)}` : ""}. Compare rounds and earlier years.`,
-      `${c.name}, ${placeOf(c)}: COMEDK ${YEAR} closing ranks for ${seats.length} branches${cse ? `, with CSE at ${closedAt(cse)}` : ""}.`),
+    description: fit(165, `${c.name}, ${placeOf(c)}: ${ranks}.${also}`, `${label}, ${placeOf(c)}: ${ranks}.${also}`, `${c.name}: ${ranks}.${also}`, `${c.name}, ${placeOf(c)}: ${ranks}.`),
     path: `/colleges/${c.slug}`,
   });
 }

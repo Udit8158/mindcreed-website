@@ -30,7 +30,7 @@ export default function Page() {
       <JsonLd data={toolLd({ name: tool.name, description: tool.description, path })} />
       <Crumbs items={[{ name: "Tools", path: "/tools" }, { name: tool.name, path }]} />
       <div className="section-head">
-        <h1>COMEDK rank vs college</h1>
+        <h1>COMEDK rank vs college: what can your rank get you?</h1>
         <p className="lead">Type your COMEDK rank to see which colleges and branches closed near it in {YEAR}, and how each one moved between rounds. Use it to plan for {TARGET_YEAR}, and expect the numbers to move.</p>
       </div>
       <ToolRankProvider>
