@@ -45,7 +45,7 @@ export default async function Page({ params }: Props) {
       <div className="section-head">
         <h1>{fmt(b.rank)} rank in COMEDK: which colleges can you get?</h1>
         <p className="lead">
-          With a COMEDK rank of {fmt(b.rank)}, {new Set(open.map((m) => m.seat.college.code)).size} colleges had at least one branch within reach in {YEAR}, {new Set(blr.map((m) => m.seat.college.code)).size} of them in and around Bangalore. That leaves out stretches.
+          With a COMEDK rank of {fmt(b.rank)}, {new Set(open.map((m) => m.seat.college.code)).size} colleges had at least one branch within reach in {YEAR}, {new Set(blr.map((m) => m.seat.college.code)).size}{" "}of them in and around Bangalore. That doesn&apos;t count what we call a stretch: a seat that closed up to 10% before your rank, or only reached it in another round.
           {cse.length > 0 && <> The closest CSE seats in Bangalore were {cse.slice(0, 3).map(label).join(", ")}.</>}
         </p>
       </div>
