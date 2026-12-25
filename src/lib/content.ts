@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import topics from "../../content/topics.json";
 import videoList from "../../content/videos.json";
+import otherPodcasts from "../../content/other-podcasts.json";
 
 const CONTENT = join(process.cwd(), "content");
 export type Faq = { q: string; a: string };
@@ -68,8 +69,17 @@ export const INTERVIEWED = [...new Set(PODCASTS.map((v) => v.at!))].map((name) =
   const own = PODCASTS.filter((v) => v.at === name).sort((a, b) => (b.published ?? "").localeCompare(a.published ?? ""));
   return { name, video: own[0].id, views: own.reduce((sum, v) => sum + (v.views ?? 0), 0) };
 }).sort((a, b) => b.views - a.views);
-/** Whole hours of student interviews, for "more than N hours". */
-export const INTERVIEW_HOURS = Math.floor(PODCASTS.reduce((sum, v) => sum + (v.durationSeconds ?? 0), 0) / 3600);
+/**
+ * Every student podcast on the YouTube channel: the ones on this site, plus the ones in other-podcasts.json,
+ * which are mostly about colleges outside Karnataka. Those are only counted here and never listed.
+ */
+const EVERY_PODCAST = [...PODCASTS, ...otherPodcasts];
+/** "50+" from 51 to 60 podcasts, then "60+". */
+export const PODCAST_COUNT = `${Math.floor((EVERY_PODCAST.length - 1) / 10) * 10}+`;
+/** Colleges those students are from. A podcast that doesn't name the college isn't counted. */
+export const PODCAST_COLLEGES = new Set(EVERY_PODCAST.flatMap((v) => v.at ?? [])).size;
+/** Whole hours of those podcasts, for "more than N hours". */
+export const PODCAST_HOURS = Math.floor(EVERY_PODCAST.reduce((sum, v) => sum + (v.durationSeconds ?? 0), 0) / 3600);
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 export const getVideo = (id: string) => VIDEOS.find((v) => v.id === id);

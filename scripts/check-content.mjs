@@ -25,6 +25,12 @@ for (const v of videos) {
   if ((v.format === "podcast") !== Boolean(v.at)) problems.push(`videos.json ${v.id}: "at" is the college the student is from, so every podcast needs it and nothing else has it`);
   for (const c of v.colleges) if (!colleges.has(c)) problems.push(`videos.json ${v.id}: unknown college ${c}`);
 }
+const counted = json("content/other-podcasts.json");
+if (new Set(counted.map((v) => v.id)).size !== counted.length) problems.push("other-podcasts.json: the same podcast is listed twice");
+for (const v of counted) {
+  if (!/^[\w-]{11}$/.test(v.id) || !(v.durationSeconds > 0) || v.at === undefined) problems.push(`other-podcasts.json ${v.id}: needs a YouTube video id, durationSeconds, and "at" (null if the podcast doesn't name the college)`);
+  if (videoIds.has(v.id)) problems.push(`other-podcasts.json ${v.id}: also in videos.json, so it would be counted twice`);
+}
 for (const t of topicList) if (!t.ask) problems.push(`topics.json: "${t.slug}" needs "ask", the heading above the callback form`);
 let last = 0;
 for (const b of json("content/rank-bands.json")) {

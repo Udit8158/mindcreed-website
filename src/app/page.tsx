@@ -8,7 +8,7 @@ import { SeatTable, FaqList } from "@/components/ui";
 import { VideoGrid } from "@/components/VideoGrid";
 import { BUSINESS, SITE } from "@/config/site";
 import { BANDS, COLLEGE_PAGES, SEATS, YEAR, branchSeats, isBangalore } from "@/lib/comedk";
-import { INTERVIEWED, PODCASTS, POSTS } from "@/lib/content";
+import { INTERVIEWED, PODCASTS, PODCAST_COUNT, POSTS } from "@/lib/content";
 import { fmt } from "@/lib/match";
 import { pageMeta } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default function Home() {
       <div className="wrap section first split hero">
         <div className="stack">
           <h1>Find the right engineering college for your rank and budget</h1>
-          <p className="lead">MindCreed is an engineering admission consultancy in Bangalore{BUSINESS.experience && `, with ${BUSINESS.experience} of experience`}. We help you work out which private colleges across Karnataka are realistic, then apply through COMEDK, KCET or direct admission.</p>
+          <p className="lead">MindCreed is an engineering admission consultancy in Bangalore, with {BUSINESS.experience && `${BUSINESS.experience} of experience and `}{PODCAST_COUNT} podcasts with college students. We help you work out which private colleges across Karnataka are realistic, then apply through COMEDK, KCET or direct admission.</p>
           <p>No rank yet? Type the one you&apos;re aiming for, or <a href="#callback">ask us to call you</a>.</p>
         </div>
         <OmrRank closings={SEATS.map((s) => s.base)} year={YEAR} />
@@ -52,7 +52,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2>What students say about their own college</h2>
-            <p>We ask people who study at a college, or have just finished there, what the brochure leaves out: how placements went in their branch, how strict attendance is, whether the hostel is worth it. These are {featured.length} of our {PODCASTS.length} interviews. Watch a few before you talk to us.</p>
+            <p>We ask people who study at a college, or have just finished there, what the brochure leaves out: how placements went in their branch, how strict attendance is, whether the hostel is worth it. These are {featured.length} of our {PODCAST_COUNT} podcasts. Watch a few before you talk to us.</p>
           </div>
           <VideoGrid videos={featured} />
           <div className="actions"><Link href="/videos#students" className="btn plain">All student interviews</Link><a className="btn plain" href={SITE.youtube} target="_blank" rel="noopener">MindCreed on YouTube</a></div>

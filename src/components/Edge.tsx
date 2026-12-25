@@ -1,9 +1,9 @@
 import { BUSINESS } from "@/config/site";
-import { INTERVIEWED, INTERVIEW_HOURS } from "@/lib/content";
+import { INTERVIEWED, PODCAST_COLLEGES, PODCAST_COUNT, PODCAST_HOURS } from "@/lib/content";
 
 /**
- * Why a family should talk to us. The college names, the count and the hours come from
- * content/videos.json, so they stay true as interviews are added. The years come from BUSINESS.
+ * Why a family should talk to us. The college names come from content/videos.json. The counts and
+ * the hours also include content/other-podcasts.json. The years come from BUSINESS.
  */
 export function Edge() {
   return (
@@ -20,8 +20,8 @@ export function Edge() {
               <dd>That&apos;s how long we&apos;ve worked with students and with private engineering colleges across Karnataka. The question you&apos;re stuck on is probably one we&apos;ve talked through before.</dd>
             </div>}
             <div>
-              <dt>{INTERVIEWED.length} colleges</dt>
-              <dd>We&apos;ve sat down with students from each of them, for more than {INTERVIEW_HOURS} hours on camera. We ask how placements went in their branch, and what the attendance, hostel and fees are really like.</dd>
+              <dt>{PODCAST_COUNT} podcasts</dt>
+              <dd>We&apos;ve sat down with students from {PODCAST_COLLEGES} colleges across India, for more than {PODCAST_HOURS} hours on camera. We ask how placements went in their branch, and what the attendance, hostel and fees are really like.</dd>
             </div>
           </dl>
           <div>

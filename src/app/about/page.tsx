@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AskForm } from "@/components/AskForm";
 import { Crumbs } from "@/components/ui";
 import { BUSINESS, SITE } from "@/config/site";
-import { INTERVIEWED, INTERVIEW_HOURS } from "@/lib/content";
+import { PODCAST_COLLEGES, PODCAST_HOURS } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -22,7 +22,7 @@ export default function Page() {
           <p>Karnataka has more private engineering colleges than any family can visit. Some are excellent, some are excellent in one or two branches, and some are mainly good at advertising. We help you tell them apart, and then help you apply through COMEDK, KCET or <Link href="/services/direct-admission-bangalore">direct admission</Link>.</p>
           {BUSINESS.experience && <p>We&apos;ve worked with students and with private engineering colleges across Karnataka for {BUSINESS.experience}.</p>}
           <h2>How we judge a college</h2>
-          <p>We interview students on camera and publish the conversation on <a href={SITE.youtube} target="_blank" rel="noopener">our YouTube channel</a>. So far we&apos;ve sat down with <Link href="/videos#students">students from {INTERVIEWED.length} colleges</Link>, for more than {INTERVIEW_HOURS} hours. We ask how placements went in their branch, and what the campus, hostel, attendance and fees are like.</p>
+          <p>We interview students on camera and publish the conversation on <a href={SITE.youtube} target="_blank" rel="noopener">our YouTube channel</a>. So far we&apos;ve <Link href="/videos#students">sat down with students</Link> from {PODCAST_COLLEGES} colleges across India, for more than {PODCAST_HOURS} hours. We ask how placements went in their branch, and what the campus, hostel, attendance and fees are like.</p>
           <p>We read those interviews next to the closing ranks COMEDK publishes. A cutoff shows how many students wanted a seat. It doesn&apos;t show whether they were glad they took it, which is why we use both. <Link href="/data-sources">Our data page</Link> lists every sheet we use.</p>
           <h2>What we won&apos;t do</h2>
           <ul>
